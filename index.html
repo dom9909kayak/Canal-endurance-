@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canal Endurance</title>
-<meta name="claude:search" content="Site web bilingue français-anglais d'un service de coaching en ligne en course à pied et en triathlon. Le visiteur découvre l'approche, compare trois forfaits mensuels et un ajout musculation, et envoie une demande de contact. Bandeau bleu avec la photo du coach au bord de l'eau.">
+<meta name="claude:search" content="Site web bilingue français-anglais d'un service de coaching en ligne en course à pied et en triathlon. Le visiteur découvre l'approche, compare trois forfaits mensuels et un ajout musculation, et envoie une demande de contact. Bandeau bleu avec quatre tuiles : natation, vélo, course et musculation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -53,6 +53,10 @@ nav .links a:hover{background:#ffffff22}
 .hero h1{font-size:clamp(34px,4.6vw,60px);font-weight:900;letter-spacing:-.01em}
 .hero p{font-size:clamp(17px,1.6vw,20px);color:#e6efff;margin:0 0 28px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:520px;justify-self:center}
+.sp{aspect-ratio:1;border-radius:22px;background:#ffffff14;border:1px solid #ffffff30;display:grid;place-items:center;align-content:center;gap:12px;font:800 20px Archivo,sans-serif}
+.sp:nth-child(1),.sp:nth-child(4){background:#fff;color:var(--red)}
+.sp svg{width:45%;height:auto}
 .hfig{margin:0;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/1;max-height:560px;justify-self:center;width:100%;max-width:560px;box-shadow:0 20px 50px #0003}
 .hfig>img{width:100%;height:100%;object-fit:cover;display:block}
 .hfig figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(transparent,#06306ee6);font-weight:600}
@@ -77,10 +81,7 @@ nav .links a:hover{background:#ffffff22}
       <span><span lang="fr">En ligne ou en personne</span><span lang="en">Online or in person</span></span>
     </div>
   </div>
-  <figure class="hfig">
-    <img src="coach.jpg" alt="Dominic Gomez, coach Canal Endurance">
-    <figcaption><span><span lang="fr">Ton coach, Dominic</span><span lang="en">Your coach, Dominic</span></span></figcaption>
-  </figure>
+  <div class="hgrid"><div class="sp"><svg viewBox="0 0 62 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="20" r="6"/><path d="M8 32 Q24 12 38 28"/><path d="M4 46 q7 -6 14 0 t14 0 t14 0 t14 0"/></g></svg><span lang="fr">Natation</span><span lang="en">Swim</span></div><div class="sp"><svg viewBox="0 0 62 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="40" r="11"/><circle cx="48" cy="40" r="11"/><path d="M13 40 L24 22 L41 22 L48 40 M24 22 L31 40 L13 40 M31 40 L41 22 M20 16 h9 M39 14 l2 8"/></g></svg><span lang="fr">Vélo</span><span lang="en">Bike</span></div><div class="sp"><svg viewBox="0 0 62 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="9" r="6"/><path d="M33 19 L26 35 M18 24 L30 19 L40 27 M26 35 L37 44 L34 56 M26 35 L18 44 L8 42"/></g></svg><span lang="fr">Course</span><span lang="en">Run</span></div><div class="sp"><svg viewBox="0 0 62 60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 H52"/><rect x="4" y="20" width="8" height="20" rx="2"/><rect x="50" y="20" width="8" height="20" rx="2"/><rect x="14" y="14" width="7" height="32" rx="2"/><rect x="41" y="14" width="7" height="32" rx="2"/></g></svg><span lang="fr">Musculation</span><span lang="en">Strength</span></div></div>
 </header>
 
 <style>
@@ -153,7 +154,7 @@ nav .links a:hover{background:#ffffff22}
 
 <style>
 .coach{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
-.photo{width:100%;aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--red),var(--deep));display:grid;place-items:center;color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(60px,10vw,120px)}
+.photo{width:100%;object-fit:cover;aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--red),var(--deep));display:grid;place-items:center;color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(60px,10vw,120px)}
 .facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
 .facts li{border-left:4px solid var(--red);padding-left:12px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:24px 0 8px}
@@ -163,7 +164,7 @@ nav .links a:hover{background:#ffffff22}
 @media(max-width:760px){.coach{grid-template-columns:1fr}.photo{max-width:320px}}
 </style>
 <section class="band" id="coach"><div class="wrap coach">
-  <div class="photo"><svg viewBox="0 0 200 200" width="60%" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#fff"/><path d="M138 58 A58 58 0 1 0 138 142" fill="none" stroke="#0b5cd6" stroke-width="20" stroke-linecap="round"/><g fill="none" stroke="#0b5cd6" stroke-width="9" stroke-linecap="round"><path d="M78 88 q12 -10 24 0 t24 0 t24 0"/><path d="M78 112 q12 -10 24 0 t24 0 t24 0" opacity=".7"/></g></svg></div>
+  <img class="photo" src="coach.jpg" alt="Dominic Gomez, coach">
   <div>
     <h2><span lang="fr">Le coach</span><span lang="en">Your coach</span></h2>
     <p lang="fr">Je m'appelle Dominic Gomez. Je suis moi-même athlète d'endurance : je sais ce que c'est de préparer un Ironman, et de caser l'entraînement entre le travail, les études et la vie. J'offre aussi un coaching de musculation approfondi, parce qu'un athlète solide est un athlète qui dure.</p>
