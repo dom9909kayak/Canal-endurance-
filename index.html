@@ -157,19 +157,19 @@ nav .links a:hover{background:#ffffff22}
   <div class="tiers" id="tiers"></div>
   <div class="extras">
     <div class="extra">
-      <div><h3><span lang="fr">Ajout : Force</span><span lang="en">Add-on: Strength</span></h3>
-        <p lang="fr">Plan de musculation adapté à ton sport, ajouté à n'importe quel forfait.</p>
-        <p lang="en">A strength program built for your sport, added to any plan.</p></div>
+      <div><h3><span lang="fr">Ajout : musculation approfondie</span><span lang="en">Add-on: in-depth strength coaching</span></h3>
+        <p lang="fr">Un coaching de musculation plus poussé, adapté à ton sport, ajouté à n'importe quel forfait.</p>
+        <p lang="en">Deeper strength coaching built for your sport, added to any plan.</p></div>
       <div class="price">+25 $<small lang="fr"> / mois</small><small lang="en"> / month</small></div>
     </div>
     <div class="extra">
-      <div><h3><span lang="fr">Entraînement supervisé en salle</span><span lang="en">Supervised gym sessions</span></h3>
-        <p lang="fr">Séances en personne avec moi, pour la technique et la progression.</p>
-        <p lang="en">In-person sessions with me, for technique and progression.</p></div>
-      <div class="price" style="font-size:20px"><span lang="fr">Sur demande</span><span lang="en">On request</span></div>
+      <div><h3><span lang="fr">Séance privée en salle</span><span lang="en">Private gym session</span></h3>
+        <p lang="fr">En personne avec moi, pour apprendre la bonne technique de mouvement en musculation.</p>
+        <p lang="en">In person with me, to learn proper movement technique in the gym.</p></div>
+      <div class="price">50 $<small lang="fr"> / h</small><small lang="en"> / hr</small></div>
     </div>
   </div>
-  <p class="note"><span lang="fr">Le contenu de chaque forfait est un exemple à confirmer.</span><span lang="en">Plan contents are examples, to be confirmed.</span></p>
+  
 </div></section>
 
 <style>
@@ -177,18 +177,22 @@ nav .links a:hover{background:#ffffff22}
 .photo{width:100%;object-fit:cover;aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--red),var(--deep));display:grid;place-items:center;color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(60px,10vw,120px)}
 .facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
 .facts li{border-left:4px solid var(--red);padding-left:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:24px 0 8px}
+.stats div{background:var(--soft);border-radius:14px;padding:14px}
+.stats b{display:block;font:900 40px/1 Archivo,sans-serif;color:var(--red)}
+.stats span{font-size:14px}
 @media(max-width:760px){.coach{grid-template-columns:1fr}.photo{max-width:320px}}
 </style>
 <section class="band" id="coach"><div class="wrap coach">
   <img class="photo" src="coach.jpg" alt="Dominic Gomez, coach">
   <div>
     <h2><span lang="fr">Le coach</span><span lang="en">Your coach</span></h2>
-    <p lang="fr">Je m'appelle Dominic Gomez. J'entraîne des athlètes et je m'entraîne moi-même en course à pied et en triathlon. Je sais ce que c'est de caser l'entraînement entre le travail, les études et la vie.</p>
-    <p lang="en">I'm Dominic Gomez. I coach athletes and I train in running and triathlon myself. I know what it takes to fit training around work, school and life.</p>
+    <p lang="fr">Je m'appelle Dominic Gomez. Je suis moi-même athlète d'endurance : je sais ce que c'est de préparer un Ironman, et de caser l'entraînement entre le travail, les études et la vie. J'offre aussi un coaching de musculation approfondi, parce qu'un athlète solide est un athlète qui dure.</p>
+    <p lang="en">I'm Dominic Gomez, an endurance athlete myself: I know what it takes to prepare for an Ironman, and to fit training around work, school and life. I also offer in-depth strength coaching, because a strong athlete is an athlete who lasts.</p>
     <ul class="facts">
       <li><span lang="fr">Entraîneur au Lachine Racing Canoe Club</span><span lang="en">Coach at Lachine Racing Canoe Club</span></li>
       <li><span lang="fr">Diplôme d'entraîneur avancé et plusieurs formations en coaching</span><span lang="en">Advanced coaching diploma and several coaching certifications</span></li>
-      <li><span lang="fr">Triathlète : Ironman Montana et Marathon de Montréal en 2027</span><span lang="en">Triathlete: Ironman Montana and Montreal Marathon in 2027</span></li>
+      </ul><div class="stats" id="stats"></div><p style="margin:0 0 8px"><span lang="fr">… et plusieurs demi-marathons.</span><span lang="en">… and many half marathons.</span></p><ul class="facts">
       <li><span lang="fr">Coach TrainingPeaks</span><span lang="en">TrainingPeaks coach</span></li>
     </ul>
   </div>
@@ -212,6 +216,7 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
   <h2><span lang="fr">Prêt à commencer ?</span><span lang="en">Ready to start?</span></h2>
   <p lang="fr">Écris-moi quelques lignes sur ton objectif et je te reviens pour planifier la rencontre de départ.</p>
   <p lang="en">Tell me a bit about your goal and I'll get back to you to set up the kickoff meeting.</p>
+  <p><span lang="fr">Ou écris-moi directement : </span><span lang="en">Or email me directly: </span><a href="mailto:canalendurance1@gmail.com" style="font-weight:600">canalendurance1@gmail.com</a></p>
   <form class="form" id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="contact"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
     <label><span lang="fr">Nom</span><span lang="en">Name</span><input id="nom" name="nom" required autocomplete="name"></label>
@@ -219,7 +224,7 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
     <label><span lang="fr">Sport</span><span lang="en">Sport</span><select id="sport" name="sport"></select></label>
     <label><span lang="fr">Forfait</span><span lang="en">Plan</span><select id="forfait" name="forfait"></select></label>
     <label><span lang="fr">Rencontre</span><span lang="en">Meeting</span><select id="rencontre" name="rencontre"></select></label>
-    <label class="chk"><input id="force" name="force" type="checkbox"><span lang="fr">Ajouter le plan Force (+25 $)</span><span lang="en">Add Strength (+$25)</span></label>
+    <label class="chk"><input id="force" name="force" type="checkbox"><span lang="fr">Ajouter la musculation approfondie (+25 $)</span><span lang="en">Add in-depth strength (+$25)</span></label>
     <label class="full"><span lang="fr">Ton objectif</span><span lang="en">Your goal</span><textarea id="objectif" name="objectif" rows="4"></textarea></label>
     <button class="btn full" type="submit"><span lang="fr">Envoyer</span><span lang="en">Send</span></button>
     <p id="msg" class="full" role="status"></p>
@@ -229,6 +234,7 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
 <footer class="band">
   <img src="logo-blanc.png" alt="Canal Endurance" style="height:72px;width:auto">
   <span>© 2027 Canal Endurance · Montréal</span>
+  <span>canalendurance1@gmail.com</span>
   <span><span lang="fr">Coaching en course à pied, triathlon et musculation</span><span lang="en">Running, triathlon and strength coaching</span></span>
 </footer>
 
@@ -236,9 +242,9 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
 {
   const root=document.documentElement;
   const tiers=[
-    {n:'Base',p:100,s:{fr:'Pour bien commencer',en:'Get started right'},f:{fr:['Plan mensuel dans TrainingPeaks','Ajustements chaque semaine','Messages par courriel','Zones et allures calculées'],en:['Monthly plan in TrainingPeaks','Weekly adjustments','Email support','Zones and paces set for you']}},
-    {n:'Build',p:125,top:true,s:{fr:'Le plus populaire',en:'Most popular'},f:{fr:['Tout le forfait Base','Ajustements en continu','Analyse de tes séances clés','Rencontre mensuelle, en personne ou virtuelle'],en:['Everything in Base','Ongoing adjustments','Key session analysis','Monthly meeting, in person or online']}},
-    {n:'Peak',p:150,s:{fr:'Pour la course A',en:'For your A race'},f:{fr:['Tout le forfait Build','Messages illimités','Stratégie de course et ravitaillement','Rencontre aux deux semaines, en personne ou virtuelle'],en:['Everything in Build','Unlimited messaging','Race strategy and fueling','Meeting every two weeks, in person or online']}}
+    {n:'Base',p:100,s:{fr:"Un bon soutien pour s'entraîner",en:'Solid support for your training'},f:{fr:['Programme fait au mois dans TrainingPeaks','1 sport','2 séances de musculation par semaine'],en:['Monthly program in TrainingPeaks','1 sport','2 strength sessions per week']}},
+    {n:'Build',p:125,top:true,s:{fr:'Un objectif précis en tête',en:'A specific goal in mind'},f:{fr:['4 à 5 entraînements par semaine','1 ou 2 sports','2 séances de musculation par semaine','Plan bâti vers ta course objectif'],en:['4 to 5 sessions per week','1 or 2 sports','2 strength sessions per week','Plan built toward your goal race']}},
+    {n:'Peak',p:150,s:{fr:'La performance absolue',en:'All-out performance'},f:{fr:['Tout le forfait Build','Suivi de tes données dans TrainingPeaks : sommeil, VFC (HRV) et plus','Ajustements selon ta récupération'],en:['Everything in Build','Data tracking in TrainingPeaks: sleep, HRV and more','Adjustments based on your recovery']}}
   ];
   const opts={
     sport:[['Course à pied','Running'],['Triathlon','Triathlon'],['Les deux','Both']],
@@ -246,7 +252,9 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
     rencontre:[['Virtuelle','Online'],['En personne (Montréal)','In person (Montreal)']]
   };
   const ph={fr:'Ex. : premier demi-marathon en mai',en:'E.g. first half marathon in May'};
+  const stats=[[2,'Ironman','Ironman'],[3,'demi-Ironman','Half Ironman'],[1,'triathlon olympique','Olympic triathlon'],[4,'marathons','marathons']];
   function render(l){
+    document.getElementById('stats').innerHTML=stats.map(x=>`<div><b>${x[0]}</b><span>${l==='fr'?x[1]:x[2]}</span></div>`).join('');
     const i=l==='fr'?0:1;
     document.getElementById('tiers').innerHTML=tiers.map(t=>`<div class="tier${t.top?' top':''}"><h3>${t.n}</h3><p class="sub">${t.s[l]}</p><div class="price">${l==='fr'?t.p+' $':'$'+t.p}<small> / ${l==='fr'?'mois':'month'}</small></div><ul>${t.f[l].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact" data-t="${t.n}">${l==='fr'?'Choisir':'Choose'}</a></div>`).join('');
     for(const k in opts){const s=document.getElementById(k),v=s.selectedIndex;s.innerHTML=opts[k].map(o=>`<option>${o[i]}</option>`).join('');s.selectedIndex=Math.max(0,v)}
