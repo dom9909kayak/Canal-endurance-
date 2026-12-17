@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Canal Endurance</title>
-<meta name="claude:search" content="Site web bilingue français-anglais d'un service de coaching en ligne en course à pied et en triathlon. Le visiteur découvre l'approche, compare trois forfaits mensuels et un ajout musculation, et envoie une demande de contact. Grand visuel bleu et blanc avec un soleil, des vagues, une route et une piste, style affiche sportive.">
+<meta name="claude:search" content="Site web bilingue français-anglais d'un service de coaching en ligne en course à pied et en triathlon. Le visiteur découvre l'approche, compare trois forfaits mensuels et un ajout musculation, et envoie une demande de contact. Bandeau bleu avec la photo du coach au bord de l'eau.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -32,6 +32,7 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
 nav b{font-family:Archivo,sans-serif;font-weight:900;font-size:19px;margin-right:auto}
 nav .links{display:flex;gap:4px;overflow-x:auto}
+@media(max-width:600px){nav .links{order:3;width:100%}}
 nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap}
 nav .links a:hover{background:#ffffff22}
 #lang{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
@@ -49,12 +50,14 @@ nav .links a:hover{background:#ffffff22}
 
 <style>
 .hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(28px,5vw,64px)}
-.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;letter-spacing:-.01em}
+.hero h1{font-size:clamp(34px,4.6vw,60px);font-weight:900;letter-spacing:-.01em}
 .hero p{font-size:clamp(17px,1.6vw,20px);color:#e6efff;margin:0 0 28px}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap}
-.hero svg{width:100%;height:auto;display:block;border-radius:18px}
+.hfig{margin:0;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1/1;max-height:560px;justify-self:center;width:100%;max-width:560px;box-shadow:0 20px 50px #0003}
+.hfig>img{width:100%;height:100%;object-fit:cover;display:block}
+.hfig figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(transparent,#06306ee6);font-weight:600}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
-.tags span{background:#ffffff1f;padding:6px 12px;border-radius:999px;font-size:14px}
+.tags>span{background:#ffffff1f;padding:6px 12px;border-radius:999px;font-size:14px}
 @media(max-width:820px){.hero{grid-template-columns:1fr}}
 </style>
 <header class="band hero">
@@ -74,34 +77,10 @@ nav .links a:hover{background:#ffffff22}
       <span><span lang="fr">En ligne ou en personne</span><span lang="en">Online or in person</span></span>
     </div>
   </div>
-  <svg viewBox="0 0 600 460" role="img" aria-label="Sun over water, a road and a running track">
-    <defs>
-      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2a66"/><stop offset="1" stop-color="#2f7be6"/></linearGradient>
-      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ff"/></linearGradient>
-      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4fb3"/><stop offset="1" stop-color="#06306e"/></linearGradient>
-      <clipPath id="c"><rect width="600" height="460" rx="18"/></clipPath>
-    </defs>
-    <g clip-path="url(#c)">
-      <rect width="600" height="460" fill="url(#sky)"/>
-      <circle cx="300" cy="215" r="130" fill="url(#sun)"/>
-      <path d="M0 220 Q120 150 230 205 T450 190 T600 210 V300 H0Z" fill="#1c5fc4"/>
-      <path d="M0 250 Q150 200 300 240 T600 235 V300 H0Z" fill="#14489c"/>
-      <rect y="280" width="600" height="60" fill="url(#sea)"/>
-      <g stroke="#cfe3ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75">
-        <path d="M40 298 q15 -8 30 0 t30 0"/><path d="M200 312 q15 -8 30 0 t30 0"/><path d="M380 296 q15 -8 30 0 t30 0"/><path d="M500 318 q15 -8 30 0 t30 0"/><path d="M110 326 q15 -8 30 0 t30 0"/>
-      </g>
-      <path d="M0 340 H600 V460 H0Z" fill="#061a3a"/>
-      <path d="M250 340 L350 340 L470 460 L130 460Z" fill="#0c2550"/>
-      <g stroke="#e6efff" stroke-width="5" stroke-dasharray="18 16"><path d="M300 344 L300 460"/></g>
-      <path d="M0 400 Q160 380 250 360" stroke="#7fb3ff" stroke-width="10" fill="none"/>
-      <path d="M0 425 Q170 402 262 375" stroke="#7fb3ff" stroke-width="10" fill="none" opacity=".7"/>
-      <path d="M600 400 Q440 380 350 360" stroke="#7fb3ff" stroke-width="10" fill="none"/>
-      <path d="M600 425 Q430 402 338 375" stroke="#7fb3ff" stroke-width="10" fill="none" opacity=".7"/>
-      <g font-family="Archivo, sans-serif" font-weight="800" font-size="17" fill="#e6efff">
-        <text x="28" y="272">swim</text><text x="276" y="452" fill="#e6efff">bike</text><text x="515" y="452">run</text>
-      </g>
-    </g>
-  </svg>
+  <figure class="hfig">
+    <img src="coach.jpg" alt="Dominic Gomez, coach Canal Endurance">
+    <figcaption><span><span lang="fr">Ton coach, Dominic</span><span lang="en">Your coach, Dominic</span></span></figcaption>
+  </figure>
 </header>
 
 <style>
@@ -174,7 +153,7 @@ nav .links a:hover{background:#ffffff22}
 
 <style>
 .coach{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
-.photo{width:100%;object-fit:cover;aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--red),var(--deep));display:grid;place-items:center;color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(60px,10vw,120px)}
+.photo{width:100%;aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--red),var(--deep));display:grid;place-items:center;color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(60px,10vw,120px)}
 .facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
 .facts li{border-left:4px solid var(--red);padding-left:12px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin:24px 0 8px}
@@ -184,7 +163,7 @@ nav .links a:hover{background:#ffffff22}
 @media(max-width:760px){.coach{grid-template-columns:1fr}.photo{max-width:320px}}
 </style>
 <section class="band" id="coach"><div class="wrap coach">
-  <img class="photo" src="coach.jpg" alt="Dominic Gomez, coach">
+  <div class="photo"><svg viewBox="0 0 200 200" width="60%" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#fff"/><path d="M138 58 A58 58 0 1 0 138 142" fill="none" stroke="#0b5cd6" stroke-width="20" stroke-linecap="round"/><g fill="none" stroke="#0b5cd6" stroke-width="9" stroke-linecap="round"><path d="M78 88 q12 -10 24 0 t24 0 t24 0"/><path d="M78 112 q12 -10 24 0 t24 0 t24 0" opacity=".7"/></g></svg></div>
   <div>
     <h2><span lang="fr">Le coach</span><span lang="en">Your coach</span></h2>
     <p lang="fr">Je m'appelle Dominic Gomez. Je suis moi-même athlète d'endurance : je sais ce que c'est de préparer un Ironman, et de caser l'entraînement entre le travail, les études et la vie. J'offre aussi un coaching de musculation approfondi, parce qu'un athlète solide est un athlète qui dure.</p>
