@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canal Endurance</title>
+<meta name="claude:search" content="Site web bilingue français-anglais d'un service de coaching en ligne en course à pied et en triathlon. Le visiteur découvre l'approche, compare trois forfaits mensuels et un ajout musculation, et envoie une demande de contact. Grand visuel bleu et blanc avec un soleil, des vagues, une route et une piste, style affiche sportive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070d18);--ink:light-dark(#0a1222,#eef3fb);--red:#0b5cd6;--deep:#06306e;--soft:light-dark(#eef4ff,#0c1628);--line:light-dark(#d5e2f7,#1d2d4a);--mute:light-dark(#33405a,#c4d0e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[data-l=fr] [lang=en],html[data-l=en] [lang=fr]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0 0 .5em}
+h2{font-size:clamp(30px,4.5vw,46px);font-weight:900}
+p{max-width:65ch}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;background:none;color:inherit;font-size:16px}
+.btn.solid{background:#fff;color:var(--deep);border-color:#fff}
+:focus-visible{outline:3px solid #a8ccff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Archivo,sans-serif;font-weight:900;font-size:19px;margin-right:auto}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap}
+nav .links a:hover{background:#ffffff22}
+#lang{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+</style>
+<nav>
+  <b><svg width="34" height="34" viewBox="0 0 200 200" aria-hidden="true" style="vertical-align:middle;margin-right:10px"><circle cx="100" cy="100" r="96" fill="#fff"/><path d="M138 58 A58 58 0 1 0 138 142" fill="none" stroke="#0b5cd6" stroke-width="20" stroke-linecap="round"/><g fill="none" stroke="#0b5cd6" stroke-width="9" stroke-linecap="round"><path d="M78 88 q12 -10 24 0 t24 0 t24 0"/><path d="M78 112 q12 -10 24 0 t24 0 t24 0" opacity=".7"/></g></svg>Canal Endurance</b>
+  <div class="links">
+    <a href="#approche"><span lang="fr">Approche</span><span lang="en">Approach</span></a>
+    <a href="#forfaits"><span lang="fr">Forfaits</span><span lang="en">Plans</span></a>
+    <a href="#coach">Coach</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <button id="lang" type="button" aria-label="Switch language"><span lang="fr">EN</span><span lang="en">FR</span></button>
+</nav>
+
+<style>
+.hero{background:var(--red);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(40px,6.4vw,76px);font-weight:900;letter-spacing:-.01em}
+.hero p{font-size:clamp(17px,1.6vw,20px);color:#e6efff;margin:0 0 28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero svg{width:100%;height:auto;display:block;border-radius:18px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.tags span{background:#ffffff1f;padding:6px 12px;border-radius:999px;font-size:14px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="band hero">
+  <div>
+    <h1 lang="fr">Un plan d'entraînement bâti pour toi, pas pour tout le monde.</h1>
+    <h1 lang="en">A training plan built for you, not for everyone.</h1>
+    <p lang="fr">Coaching en course à pied et en triathlon, du premier 5 km jusqu'à l'Ironman, avec musculation en option. En ligne ou en personne à Montréal.</p>
+    <p lang="en">Running and triathlon coaching, from your first 5K to Ironman, with optional strength training. Online or in person in Montreal.</p>
+    <div class="cta">
+      <a class="btn solid" href="#forfaits"><span lang="fr">Voir les forfaits</span><span lang="en">See the plans</span></a>
+      <a class="btn" href="#contact"><span lang="fr">Me contacter</span><span lang="en">Get in touch</span></a>
+    </div>
+    <div class="tags">
+      <span><span lang="fr">Course à pied</span><span lang="en">Running</span></span>
+      <span>Triathlon</span>
+      <span><span lang="fr">Musculation</span><span lang="en">Strength</span></span>
+      <span><span lang="fr">En ligne ou en personne</span><span lang="en">Online or in person</span></span>
+    </div>
+  </div>
+  <svg viewBox="0 0 600 460" role="img" aria-label="Sun over water, a road and a running track">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2a66"/><stop offset="1" stop-color="#2f7be6"/></linearGradient>
+      <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe3ff"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b4fb3"/><stop offset="1" stop-color="#06306e"/></linearGradient>
+      <clipPath id="c"><rect width="600" height="460" rx="18"/></clipPath>
+    </defs>
+    <g clip-path="url(#c)">
+      <rect width="600" height="460" fill="url(#sky)"/>
+      <circle cx="300" cy="215" r="130" fill="url(#sun)"/>
+      <path d="M0 220 Q120 150 230 205 T450 190 T600 210 V300 H0Z" fill="#1c5fc4"/>
+      <path d="M0 250 Q150 200 300 240 T600 235 V300 H0Z" fill="#14489c"/>
+      <rect y="280" width="600" height="60" fill="url(#sea)"/>
+      <g stroke="#cfe3ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75">
+        <path d="M40 298 q15 -8 30 0 t30 0"/><path d="M200 312 q15 -8 30 0 t30 0"/><path d="M380 296 q15 -8 30 0 t30 0"/><path d="M500 318 q15 -8 30 0 t30 0"/><path d="M110 326 q15 -8 30 0 t30 0"/>
+      </g>
+      <path d="M0 340 H600 V460 H0Z" fill="#061a3a"/>
+      <path d="M250 340 L350 340 L470 460 L130 460Z" fill="#0c2550"/>
+      <g stroke="#e6efff" stroke-width="5" stroke-dasharray="18 16"><path d="M300 344 L300 460"/></g>
+      <path d="M0 400 Q160 380 250 360" stroke="#7fb3ff" stroke-width="10" fill="none"/>
+      <path d="M0 425 Q170 402 262 375" stroke="#7fb3ff" stroke-width="10" fill="none" opacity=".7"/>
+      <path d="M600 400 Q440 380 350 360" stroke="#7fb3ff" stroke-width="10" fill="none"/>
+      <path d="M600 425 Q430 402 338 375" stroke="#7fb3ff" stroke-width="10" fill="none" opacity=".7"/>
+      <g font-family="Archivo, sans-serif" font-weight="800" font-size="17" fill="#e6efff">
+        <text x="28" y="272">swim</text><text x="276" y="452" fill="#e6efff">bike</text><text x="515" y="452">run</text>
+      </g>
+    </g>
+  </svg>
+</header>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:28px}
+.steps>div{border-top:4px solid var(--red);padding-top:16px}
+.steps h3{font-size:22px}
+.steps p{margin:0;color:var(--mute)}
+</style>
+<section class="band" id="approche"><div class="wrap">
+  <h2><span lang="fr">Comment ça marche</span><span lang="en">How it works</span></h2>
+  <p lang="fr">Je commence par comprendre ta vie : ton horaire, ton historique et ta course objectif. Ensuite on construit la saison ensemble.</p>
+  <p lang="en">I start by understanding your life: your schedule, your history and your goal race. Then we build the season together.</p>
+  <div class="steps">
+    <div><h3><span lang="fr">Rencontre de départ</span><span lang="en">Kickoff meeting</span></h3>
+      <p lang="fr">En personne à Montréal ou en virtuel. On parle de tes objectifs, de ton horaire et de tes blessures passées.</p>
+      <p lang="en">In person in Montreal or by video. We talk about your goals, your schedule and past injuries.</p></div>
+    <div><h3><span lang="fr">Plan dans TrainingPeaks</span><span lang="en">Plan in TrainingPeaks</span></h3>
+      <p lang="fr">Tes séances arrivent sur ta montre avec les allures, les zones et les consignes.</p>
+      <p lang="en">Your sessions land on your watch with paces, zones and instructions.</p></div>
+    <div><h3><span lang="fr">Ajustements</span><span lang="en">Adjustments</span></h3>
+      <p lang="fr">Je lis tes séances et tes commentaires, et j'ajuste le plan quand la vie change.</p>
+      <p lang="en">I read your sessions and comments, and adjust the plan when life changes.</p></div>
+    <div><h3><span lang="fr">Jour de course</span><span lang="en">Race day</span></h3>
+      <p lang="fr">Affûtage, stratégie d'allure et plan de ravitaillement pour ta course A.</p>
+      <p lang="en">Taper, pacing strategy and fueling plan for your A race.</p></div>
+  </div>
+</div></section>
+
+<style>
+#forfaits{background:var(--soft)}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:28px;align-items:stretch}
+.tier{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
+.tier.top{background:var(--red);color:#fff;border-color:var(--red)}
+.tier h3{font-size:26px}
+.tier .sub{font-size:15px;opacity:.85;margin:-6px 0 14px}
+.price{font-family:Archivo,sans-serif;font-weight:900;font-size:52px;line-height:1}
+.price small{font-size:16px;font-weight:500}
+.tier ul{padding-left:20px;margin:20px 0 24px;flex:1}
+.tier li{margin-bottom:8px}
+.tier .btn{align-self:flex-start}
+.tier.top .btn{background:#fff;color:var(--deep);border-color:#fff}
+.extras{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}
+.extra{border:2px dashed var(--red);border-radius:18px;padding:24px;display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.extra h3{font-size:22px;margin-bottom:6px}
+.extra p{margin:0;color:var(--mute)}
+.extra .price{font-size:36px;color:var(--red);white-space:nowrap}
+.note{font-size:14px;color:light-dark(#56627a,#a3b0c6);margin-top:18px}
+</style>
+<section class="band" id="forfaits"><div class="wrap">
+  <h2><span lang="fr">Forfaits mensuels</span><span lang="en">Monthly plans</span></h2>
+  <p lang="fr">Sans contrat à long terme. Prix en dollars canadiens, par mois.</p>
+  <p lang="en">No long-term contract. Prices in Canadian dollars, per month.</p>
+  <div class="tiers" id="tiers"></div>
+  <div class="extras">
+    <div class="extra">
+      <div><h3><span lang="fr">Ajout : Force</span><span lang="en">Add-on: Strength</span></h3>
+        <p lang="fr">Plan de musculation adapté à ton sport, ajouté à n'importe quel forfait.</p>
+        <p lang="en">A strength program built for your sport, added to any plan.</p></div>
+      <div class="price">+25 $<small lang="fr"> / mois</small><small lang="en"> / month</small></div>
+    </div>
+    <div class="extra">
+      <div><h3><span lang="fr">Entraînement supervisé en salle</span><span lang="en">Supervised gym sessions</span></h3>
+        <p lang="fr">Séances en personne avec moi, pour la technique et la progression.</p>
+        <p lang="en">In-person sessions with me, for technique and progression.</p></div>
+      <div class="price" style="font-size:20px"><span lang="fr">Sur demande</span><span lang="en">On request</span></div>
+    </div>
+  </div>
+  <p class="note"><span lang="fr">Le contenu de chaque forfait est un exemple à confirmer.</span><span lang="en">Plan contents are examples, to be confirmed.</span></p>
+</div></section>
+
+<style>
+.coach{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.photo{width:100%;object-fit:cover;aspect-ratio:4/5;border-radius:18px;background:linear-gradient(160deg,var(--red),var(--deep));display:grid;place-items:center;color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-size:clamp(60px,10vw,120px)}
+.facts{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.facts li{border-left:4px solid var(--red);padding-left:12px}
+@media(max-width:760px){.coach{grid-template-columns:1fr}.photo{max-width:320px}}
+</style>
+<section class="band" id="coach"><div class="wrap coach">
+  <img class="photo" src="coach.jpg" alt="Dominic Gomez, coach">
+  <div>
+    <h2><span lang="fr">Le coach</span><span lang="en">Your coach</span></h2>
+    <p lang="fr">Je m'appelle Dominic Gomez. J'entraîne des athlètes et je m'entraîne moi-même en course à pied et en triathlon. Je sais ce que c'est de caser l'entraînement entre le travail, les études et la vie.</p>
+    <p lang="en">I'm Dominic Gomez. I coach athletes and I train in running and triathlon myself. I know what it takes to fit training around work, school and life.</p>
+    <ul class="facts">
+      <li><span lang="fr">Entraîneur au Lachine Racing Canoe Club</span><span lang="en">Coach at Lachine Racing Canoe Club</span></li>
+      <li><span lang="fr">Diplôme d'entraîneur avancé et plusieurs formations en coaching</span><span lang="en">Advanced coaching diploma and several coaching certifications</span></li>
+      <li><span lang="fr">Triathlète : Ironman Montana et Marathon de Montréal en 2027</span><span lang="en">Triathlete: Ironman Montana and Montreal Marathon in 2027</span></li>
+      <li><span lang="fr">Coach TrainingPeaks</span><span lang="en">TrainingPeaks coach</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<style>
+#contact{background:var(--ink);color:var(--bg)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px;max-width:820px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.form input,.form select,.form textarea{font:16px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid #ffffff44;background:#ffffff12;color:inherit;min-height:48px}
+:root[data-theme=light] .form input,:root[data-theme=light] .form select,:root[data-theme=light] .form textarea{border-color:#ffffff44}
+.form select option{color:#0a1222}
+.form .full{grid-column:1/-1}
+.form .chk{display:flex;gap:10px;align-items:center;font-weight:500}
+.form .chk input{min-height:0;width:22px;height:22px}
+.form button{background:var(--red);color:#fff;border:0;cursor:pointer;justify-self:start}
+#msg{font-weight:600;min-height:1.5em}
+footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px 32px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <h2><span lang="fr">Prêt à commencer ?</span><span lang="en">Ready to start?</span></h2>
+  <p lang="fr">Écris-moi quelques lignes sur ton objectif et je te reviens pour planifier la rencontre de départ.</p>
+  <p lang="en">Tell me a bit about your goal and I'll get back to you to set up the kickoff meeting.</p>
+  <form class="form" id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="contact"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+    <label><span lang="fr">Nom</span><span lang="en">Name</span><input id="nom" name="nom" required autocomplete="name"></label>
+    <label><span lang="fr">Courriel</span><span lang="en">Email</span><input id="courriel" name="courriel" type="email" required autocomplete="email"></label>
+    <label><span lang="fr">Sport</span><span lang="en">Sport</span><select id="sport" name="sport"></select></label>
+    <label><span lang="fr">Forfait</span><span lang="en">Plan</span><select id="forfait" name="forfait"></select></label>
+    <label><span lang="fr">Rencontre</span><span lang="en">Meeting</span><select id="rencontre" name="rencontre"></select></label>
+    <label class="chk"><input id="force" name="force" type="checkbox"><span lang="fr">Ajouter le plan Force (+25 $)</span><span lang="en">Add Strength (+$25)</span></label>
+    <label class="full"><span lang="fr">Ton objectif</span><span lang="en">Your goal</span><textarea id="objectif" name="objectif" rows="4"></textarea></label>
+    <button class="btn full" type="submit"><span lang="fr">Envoyer</span><span lang="en">Send</span></button>
+    <p id="msg" class="full" role="status"></p>
+  </form>
+</div></section>
+
+<footer class="band">
+  <img src="logo-blanc.png" alt="Canal Endurance" style="height:72px;width:auto">
+  <span>© 2027 Canal Endurance · Montréal</span>
+  <span><span lang="fr">Coaching en course à pied, triathlon et musculation</span><span lang="en">Running, triathlon and strength coaching</span></span>
+</footer>
+
+<script>
+{
+  const root=document.documentElement;
+  const tiers=[
+    {n:'Base',p:100,s:{fr:'Pour bien commencer',en:'Get started right'},f:{fr:['Plan mensuel dans TrainingPeaks','Ajustements chaque semaine','Messages par courriel','Zones et allures calculées'],en:['Monthly plan in TrainingPeaks','Weekly adjustments','Email support','Zones and paces set for you']}},
+    {n:'Build',p:125,top:true,s:{fr:'Le plus populaire',en:'Most popular'},f:{fr:['Tout le forfait Base','Ajustements en continu','Analyse de tes séances clés','Rencontre mensuelle, en personne ou virtuelle'],en:['Everything in Base','Ongoing adjustments','Key session analysis','Monthly meeting, in person or online']}},
+    {n:'Peak',p:150,s:{fr:'Pour la course A',en:'For your A race'},f:{fr:['Tout le forfait Build','Messages illimités','Stratégie de course et ravitaillement','Rencontre aux deux semaines, en personne ou virtuelle'],en:['Everything in Build','Unlimited messaging','Race strategy and fueling','Meeting every two weeks, in person or online']}}
+  ];
+  const opts={
+    sport:[['Course à pied','Running'],['Triathlon','Triathlon'],['Les deux','Both']],
+    forfait:[['Je ne sais pas encore','Not sure yet'],...tiers.map(t=>[t.n,t.n])],
+    rencontre:[['Virtuelle','Online'],['En personne (Montréal)','In person (Montreal)']]
+  };
+  const ph={fr:'Ex. : premier demi-marathon en mai',en:'E.g. first half marathon in May'};
+  function render(l){
+    const i=l==='fr'?0:1;
+    document.getElementById('tiers').innerHTML=tiers.map(t=>`<div class="tier${t.top?' top':''}"><h3>${t.n}</h3><p class="sub">${t.s[l]}</p><div class="price">${l==='fr'?t.p+' $':'$'+t.p}<small> / ${l==='fr'?'mois':'month'}</small></div><ul>${t.f[l].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact" data-t="${t.n}">${l==='fr'?'Choisir':'Choose'}</a></div>`).join('');
+    for(const k in opts){const s=document.getElementById(k),v=s.selectedIndex;s.innerHTML=opts[k].map(o=>`<option>${o[i]}</option>`).join('');s.selectedIndex=Math.max(0,v)}
+    document.getElementById('objectif').placeholder=ph[l];
+    document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('forfait').selectedIndex=tiers.findIndex(t=>t.n===a.dataset.t)+1}));
+  }
+  function setL(l){root.dataset.l=l;root.lang=l;try{localStorage.setItem('ce-lang',l)}catch(e){}render(l)}
+  let start='fr';try{start=localStorage.getItem('ce-lang')||'fr'}catch(e){}
+  setL(start==='en'?'en':'fr');
+  document.getElementById('lang').addEventListener('click',()=>setL(root.dataset.l==='fr'?'en':'fr'));
+  document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=document.getElementById('msg'),fr=root.dataset.l==='fr';
+    try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;m.textContent=fr?'Merci ! Je te reviens très bientôt.':'Thanks! I will get back to you soon.';f.reset()}
+    catch(_){m.textContent=fr?"Oups, l'envoi n'a pas marché. Réessaie dans un instant.":'Oops, sending failed. Please try again.'}});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
