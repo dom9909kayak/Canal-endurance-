@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire de départ – Canal Endurance</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070d18);--ink:light-dark(#0a1222,#eef3fb);--blue:#0b5cd6;--link:light-dark(#0b5cd6,#8fbaff);--soft:light-dark(#eef4ff,#0c1628);--line:light-dark(#8a9bb8,#5a6f94);--mute:light-dark(#33405a,#c4d0e6);--err:light-dark(#b3261e,#ffb4ab)}
+html[data-l=fr] [lang=en],html[data-l=en] [lang=fr],[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:12px max(5vw,16px);display:flex;justify-content:space-between;align-items:center}
+header img{height:56px;display:block}
+#lang{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:32px 18px 64px}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:900;line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,46px)}h2{font-size:28px}
+p{margin:0 0 16px}.mute{color:var(--mute)}
+a{color:var(--link)}
+label,.lab{display:block;font-weight:600;margin:0 0 20px}
+.hint{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:17px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.chk input{width:24px;height:24px;min-height:0;margin:2px 0 0;flex:none}
+fieldset{border:0;padding:0;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font:600 17px Inter,sans-serif;text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:none;color:var(--link);border-color:currentColor}
+.box{background:var(--soft);border-radius:14px;padding:16px 18px;margin:0 0 22px}
+.box p:last-child{margin:0}
+.err{color:var(--err);font-weight:600}
+:focus-visible{outline:3px solid #6aa5ff;outline-offset:2px}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.bar{height:8px;border-radius:9px;background:var(--soft);overflow:hidden;margin:0 0 28px}.bar i{display:block;height:100%;background:var(--blue);transition:width .25s}
+.nav{display:flex;gap:12px;margin-top:12px}.nav .btn:last-child{flex:1}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="Canal Endurance"><img src="logo-blanc.png" alt="Canal Endurance"></a>
+<button id="lang" type="button" aria-label="Switch language"><span lang="fr">EN</span><span lang="en">FR</span></button></header>
+<main>
+<div id="top"><h1><span lang="fr">Questionnaire de départ</span><span lang="en">Intake questionnaire</span></h1><p lang="fr" class="mute">Environ 10 minutes. Laisse vide ce que tu ne sais pas, on en parlera.</p><p lang="en" class="mute">About 10 minutes. Leave blank anything you don’t know and we’ll talk about it.</p><div class="bar" id="bar" hidden><i></i></div></div>
+<form id="f" name="questionnaire" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="questionnaire"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+<fieldset class="step"><h2 tabindex="-1"><span lang="fr">Toi</span><span lang="en">You</span></h2>
+<label><span lang="fr">Nom</span><span lang="en">Name</span><input name="Nom" required autocomplete="name"></label>
+<label><span lang="fr">Courriel</span><span lang="en">Email</span><input name="Courriel" type="email" required autocomplete="email"></label>
+<label><span lang="fr">Cellulaire</span><span lang="en">Cell phone</span><input name="Cellulaire" type="tel" autocomplete="tel"></label>
+<label><span lang="fr">As-tu 18 ans ou plus ?</span><span lang="en">Are you 18 or older?</span><select name="18 ans ou plus" id="age" required><option value="" data-en="Choose…">Choisis…</option><option value="Oui" data-en="Yes">Oui</option><option value="Non" data-en="No">Non</option></select></label>
+<div id="parent" hidden><label><span lang="fr">Nom et courriel de ton parent ou tuteur</span><span lang="en">Name and email of your parent or guardian</span><span class="hint"><span lang="fr">Je dois avoir son accord avant de commencer.</span><span lang="en">I need their consent before we start.</span></span><input name="Parent ou tuteur" id="pin"></label>
+</div><label><span lang="fr">Contact d'urgence (nom et téléphone)</span><span lang="en">Emergency contact (name and phone)</span><input name="Contact d'urgence" ></label>
+</fieldset>
+<fieldset class="step"><h2 tabindex="-1"><span lang="fr">Ton objectif</span><span lang="en">Your goal</span></h2>
+<label><span lang="fr">Ton objectif principal en 2027</span><span lang="en">Your main goal for 2027</span><textarea name="Objectif 2027" rows="3"></textarea></label>
+<label><span lang="fr">Course visée, date et distance</span><span lang="en">Target race, date and distance</span><input name="Course visée" ></label>
+<label><span lang="fr">Es-tu déjà inscrit ?</span><span lang="en">Are you already registered?</span><select name="Déjà inscrit" ><option value="" data-en="Choose…">Choisis…</option><option value="Oui" data-en="Yes">Oui</option><option value="Pas encore" data-en="Not yet">Pas encore</option><option value="Pas de course visée" data-en="No target race">Pas de course visée</option></select></label>
+<label><span lang="fr">Autres courses prévues</span><span lang="en">Other races planned</span><input name="Autres courses" ></label>
+<label><span lang="fr">Qu'est-ce qui ferait de ta saison une réussite, même sans chrono ?</span><span lang="en">What would make your season a success, even without a time goal?</span><textarea name="Une saison réussie" rows="3"></textarea></label>
+</fieldset>
+<fieldset class="step"><h2 tabindex="-1"><span lang="fr">Ton entraînement</span><span lang="en">Your training</span></h2>
+<label><span lang="fr">Heures par semaine, en moyenne, depuis un mois</span><span lang="en">Average hours per week over the last month</span><input name="Heures par semaine" ></label>
+<label><span lang="fr">Séances par semaine : course, vélo, natation, muscu</span><span lang="en">Sessions per week: run, bike, swim, strength</span><input name="Séances par semaine" ></label>
+<label><span lang="fr">Ta plus longue sortie des 4 dernières semaines</span><span lang="en">Your longest session in the last 4 weeks</span><input name="Plus longue sortie" ></label>
+<label><span lang="fr">Tes meilleurs temps récents, avec l'année</span><span lang="en">Your best recent times, with the year</span><input name="Meilleurs temps récents" ></label>
+<label><span lang="fr">Qu'est-ce qui t'a déjà fait décrocher ?</span><span lang="en">What has made you stop in the past?</span><textarea name="Ce qui l'a fait décrocher" rows="3"></textarea></label>
+<label><span lang="fr">Ton équipement</span><span lang="en">Your equipment</span><span class="hint"><span lang="fr">Montre, ceinture cardio, base de vélo, capteur de puissance, piscine, gym…</span><span lang="en">Watch, heart rate strap, bike trainer, power meter, pool, gym…</span></span><input name="Équipement" ></label>
+</fieldset>
+<fieldset class="step"><h2 tabindex="-1"><span lang="fr">Ta semaine</span><span lang="en">Your week</span></h2>
+<p lang="fr" class="mute">Choisis le temps que tu as vraiment, pas celui que tu aimerais avoir.</p><p lang="en" class="mute">Pick the time you really have, not the time you wish you had.</p><div class="days"><label><span lang="fr">Lundi</span><span lang="en">Monday</span><select name="Dispo Lundi" ><option value="Pas dispo" data-en="Not available">Pas dispo</option><option value="30 min" data-en="30 min">30 min</option><option value="45 min" data-en="45 min">45 min</option><option value="1 h" data-en="1 h">1 h</option><option value="1 h 30" data-en="1 h 30">1 h 30</option><option value="2 h" data-en="2 h">2 h</option><option value="3 h et plus" data-en="3 h or more">3 h et plus</option></select></label>
+<label><span lang="fr">Mardi</span><span lang="en">Tuesday</span><select name="Dispo Mardi" ><option value="Pas dispo" data-en="Not available">Pas dispo</option><option value="30 min" data-en="30 min">30 min</option><option value="45 min" data-en="45 min">45 min</option><option value="1 h" data-en="1 h">1 h</option><option value="1 h 30" data-en="1 h 30">1 h 30</option><option value="2 h" data-en="2 h">2 h</option><option value="3 h et plus" data-en="3 h or more">3 h et plus</option></select></label>
+<label><span lang="fr">Mercredi</span><span lang="en">Wednesday</span><select name="Dispo Mercredi" ><option value="Pas dispo" data-en="Not available">Pas dispo</option><option value="30 min" data-en="30 min">30 min</option><option value="45 min" data-en="45 min">45 min</option><option value="1 h" data-en="1 h">1 h</option><option value="1 h 30" data-en="1 h 30">1 h 30</option><option value="2 h" data-en="2 h">2 h</option><option value="3 h et plus" data-en="3 h or more">3 h et plus</option></select></label>
+<label><span lang="fr">Jeudi</span><span lang="en">Thursday</span><select name="Dispo Jeudi" ><option value="Pas dispo" data-en="Not available">Pas dispo</option><option value="30 min" data-en="30 min">30 min</option><option value="45 min" data-en="45 min">45 min</option><option value="1 h" data-en="1 h">1 h</option><option value="1 h 30" data-en="1 h 30">1 h 30</option><option value="2 h" data-en="2 h">2 h</option><option value="3 h et plus" data-en="3 h or more">3 h et plus</option></select></label>
+<label><span lang="fr">Vendredi</span><span lang="en">Friday</span><select name="Dispo Vendredi" ><option value="Pas dispo" data-en="Not available">Pas dispo</option><option value="30 min" data-en="30 min">30 min</option><option value="45 min" data-en="45 min">45 min</option><option value="1 h" data-en="1 h">1 h</option><option value="1 h 30" data-en="1 h 30">1 h 30</option><option value="2 h" data-en="2 h">2 h</option><option value="3 h et plus" data-en="3 h or more">3 h et plus</option></select></label>
+<label><span lang="fr">Samedi</span><span lang="en">Saturday</span><select name="Dispo Samedi" ><option value="Pas dispo" data-en="Not available">Pas dispo</option><option value="30 min" data-en="30 min">30 min</option><option value="45 min" data-en="45 min">45 min</option><option value="1 h" data-en="1 h">1 h</option><option value="1 h 30" data-en="1 h 30">1 h 30</option><option value="2 h" data-en="2 h">2 h</option><option value="3 h et plus" data-en="3 h or more">3 h et plus</option></select></label>
+<label><span lang="fr">Dimanche</span><span lang="en">Sunday</span><select name="Dispo Dimanche" ><option value="Pas dispo" data-en="Not available">Pas dispo</option><option value="30 min" data-en="30 min">30 min</option><option value="45 min" data-en="45 min">45 min</option><option value="1 h" data-en="1 h">1 h</option><option value="1 h 30" data-en="1 h 30">1 h 30</option><option value="2 h" data-en="2 h">2 h</option><option value="3 h et plus" data-en="3 h or more">3 h et plus</option></select></label>
+</div><label><span lang="fr">Autre chose à savoir ?</span><span lang="en">Anything else I should know?</span><span class="hint"><span lang="fr">Travail, enfants, heures de piscine, moments préférés…</span><span lang="en">Work, kids, pool hours, best time of day…</span></span><textarea name="À savoir sur la semaine" rows="3"></textarea></label>
+</fieldset>
+<fieldset class="step"><h2 tabindex="-1"><span lang="fr">Ta santé</span><span lang="en">Your health</span></h2>
+<div class="box"><p lang="fr">Remplis d’abord le <a target="_blank" rel="noopener" href="https://csep.ca/wp-content/uploads/2021/09/QUESTIONNAIREMENEZUNEVIEPLUSACTIVE_Fillable.pdf">Questionnaire Menez une vie plus active</a> (2 pages, Société canadienne de physiologie de l’exercice). Garde-le pour toi : dis-moi seulement le résultat.</p><p lang="en">First, complete the <a target="_blank" rel="noopener" href="https://store.csep.ca/pages/getactivequestionnaire">Get Active Questionnaire</a> (2 pages, Canadian Society for Exercise Physiology). Keep it for yourself and only tell me the result.</p></div><label><span lang="fr">Ton résultat</span><span lang="en">Your result</span><select name="Résultat questionnaire santé" id="gaq" required><option value="" data-en="Choose…">Choisis…</option><option value="Non à toutes les questions" data-en="No to every question">Non à toutes les questions</option><option value="Oui à au moins une question" data-en="Yes to at least one question">Oui à au moins une question</option><option value="Pas encore rempli" data-en="Not completed yet">Pas encore rempli</option></select></label>
+<div class="box" id="stop" hidden role="status"><p lang="fr"><strong>Parle à un professionnel de la santé avant de commencer le plan.</strong> Envoie quand même le questionnaire, on planifiera la suite ensemble.</p><p lang="en"><strong>Talk to a health professional before starting the plan.</strong> Send the questionnaire anyway and we’ll plan the next step together.</p></div><label><span lang="fr">Blessures des 2 dernières années, ou douleur en ce moment</span><span lang="en">Injuries in the last 2 years, or pain right now</span><textarea name="Blessures et douleurs" rows="3"></textarea></label>
+<label><span lang="fr">Consignes d'un médecin ou d'un physio à respecter</span><span lang="en">Instructions from a doctor or physio to follow</span><textarea name="Consignes médicales" rows="3"></textarea></label>
+<p lang="fr" class="mute">Pendant une séance, arrête-toi si tu as une douleur à la poitrine, un étourdissement, un évanouissement ou un essoufflement inhabituel. Si ça ne passe pas vite ou si c'est grave, appelle le 911.</p><p lang="en" class="mute">During a session, stop if you have chest pain, dizziness, fainting or unusual shortness of breath. If it doesn’t pass quickly or it is severe, call 911.</p><label class="chk"><input type="checkbox" name="Réponses exactes" value="Oui" required><span><span lang="fr">Mes réponses sont exactes, et j’avise Dominic si ma santé change.</span><span lang="en">My answers are accurate, and I’ll tell Dominic if my health changes.</span></span></label><label class="chk"><input type="checkbox" name="Consentement" value="Oui" required><span><span lang="fr">J’accepte que Canal Endurance utilise mes réponses, y compris celles sur ma santé, pour bâtir mon plan et assurer ma sécurité. Je peux retirer mon accord en tout temps. <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></span><span lang="en">I agree that Canal Endurance may use my answers, including those about my health, to build my plan and keep me safe. I can withdraw my consent at any time. <a href="confidentialite.html" target="_blank" rel="noopener">Privacy policy</a></span></span></label></fieldset>
+<p id="msg" class="err" role="alert"></p><div class="nav"><button type="button" class="btn alt" id="back" hidden><span lang="fr">Retour</span><span lang="en">Back</span></button><button type="button" class="btn" id="next" hidden><span lang="fr">Suivant</span><span lang="en">Next</span></button><button type="submit" class="btn" id="go"><span lang="fr">Envoyer</span><span lang="en">Send</span></button></div></form>
+<div id="ok" hidden><h1 tabindex="-1"><span lang="fr">C’est reçu, merci !</span><span lang="en">Got it, thank you!</span></h1><p lang="fr">Je lis tes réponses, puis je te réécris pour la suite. D’ici là, continue ce que tu fais déjà.</p><p lang="en">I’ll read your answers, then write to you about the next step. Until then, keep doing what you already do.</p></div>
+</main>
+<script>
+const root=document.documentElement,$=i=>document.getElementById(i);
+function setL(l){root.dataset.l=l;root.lang=l;try{localStorage.setItem('ce-lang',l)}catch(e){}document.querySelectorAll('option[data-en]').forEach(o=>{o.dataset.fr??=o.textContent;o.textContent=o.dataset[l]})}
+let st=new URLSearchParams(location.search).get('lang');if(!st)try{st=localStorage.getItem('ce-lang')}catch(e){}
+setL(st==='en'?'en':'fr');
+$('lang').onclick=()=>setL(root.dataset.l==='fr'?'en':'fr');
+async function send(f){const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0}
+const f=$('f'),s=[...document.querySelectorAll('.step')];let n=0;
+function show(i,focus){n=i;s.forEach((x,k)=>x.hidden=k!==i);$('back').hidden=!i;$('next').hidden=i===s.length-1;$('go').hidden=i<s.length-1;$('bar').hidden=false;$('bar').firstElementChild.style.width=(i+1)/s.length*100+'%';$('msg').textContent='';if(focus){scrollTo(0,0);s[i].querySelector('h2').focus({preventScroll:true})}}
+const ok=()=>{const b=[...s[n].querySelectorAll('input,select,textarea')].find(e=>!e.checkValidity());b?.reportValidity();return !b};
+$('next').onclick=()=>ok()&&show(n+1,true);$('back').onclick=()=>show(n-1,true);
+f.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&n<s.length-1){e.preventDefault();$('next').click()}});
+$('age').onchange=e=>{const m=e.target.value==='Non';$('parent').hidden=!m;$('pin').required=m};
+$('gaq').onchange=e=>$('stop').hidden=!e.target.value.startsWith('Oui');
+f.onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('msg').textContent='';try{await send(f);f.hidden=$('top').hidden=true;$('ok').hidden=false;scrollTo(0,0);$('ok').firstElementChild.focus()}catch(_){$('msg').textContent=root.dataset.l==='fr'?"L'envoi n'a pas marché. Tes réponses sont encore là : réessaie dans un instant.":'Sending failed. Your answers are still here: try again in a moment.'}$('go').disabled=false};
+show(0);
+</script>
+</body>
+</html>

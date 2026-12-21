@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton objectif – Canal Endurance</title>
+<meta name="description" content="Dis-moi ton objectif en 30 secondes. Coaching en course à pied, triathlon et musculation, en ligne ou à Montréal.">
+<meta property="og:title" content="C'est quoi ton objectif ?">
+<meta property="og:image" content="https://canalendurance.com/og-image.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070d18);--ink:light-dark(#0a1222,#eef3fb);--blue:#0b5cd6;--link:light-dark(#0b5cd6,#8fbaff);--soft:light-dark(#eef4ff,#0c1628);--line:light-dark(#8a9bb8,#5a6f94);--mute:light-dark(#33405a,#c4d0e6);--err:light-dark(#b3261e,#ffb4ab)}
+html[data-l=fr] [lang=en],html[data-l=en] [lang=fr],[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+header{background:var(--blue);color:#fff;padding:12px max(5vw,16px);display:flex;justify-content:space-between;align-items:center}
+header img{height:56px;display:block}
+#lang{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:32px 18px 64px}
+h1,h2{font-family:Archivo,Inter,sans-serif;font-weight:900;line-height:1.08;margin:0 0 12px;text-wrap:balance}
+h1{font-size:clamp(32px,8vw,46px)}h2{font-size:28px}
+p{margin:0 0 16px}.mute{color:var(--mute)}
+a{color:var(--link)}
+label,.lab{display:block;font-weight:600;margin:0 0 20px}
+.hint{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:17px Inter,sans-serif;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:50px}
+.chk{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.chk input{width:24px;height:24px;min-height:0;margin:2px 0 0;flex:none}
+fieldset{border:0;padding:0;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font:600 17px Inter,sans-serif;text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn.alt{background:none;color:var(--link);border-color:currentColor}
+.box{background:var(--soft);border-radius:14px;padding:16px 18px;margin:0 0 22px}
+.box p:last-child{margin:0}
+.err{color:var(--err);font-weight:600}
+:focus-visible{outline:3px solid #6aa5ff;outline-offset:2px}
+.links{display:grid;gap:12px;margin-top:36px}form .btn{width:100%}
+</style>
+</head>
+<body>
+<header><a href="/" aria-label="Canal Endurance"><img src="logo-blanc.png" alt="Canal Endurance"></a>
+<button id="lang" type="button" aria-label="Switch language"><span lang="fr">EN</span><span lang="en">FR</span></button></header>
+<main>
+<div id="top"><h1><span lang="fr">C’est quoi ton objectif ?</span><span lang="en">What’s your goal?</span></h1><p lang="fr" class="mute">Trois questions, 30 secondes. Je te réécris pour qu’on en jase, sans engagement.</p><p lang="en" class="mute">Three questions, 30 seconds. I’ll write back so we can talk about it, no commitment.</p></div>
+<form id="f" name="instagram" method="POST" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="instagram"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
+<label><span lang="fr">Ton objectif, même s’il est encore flou</span><span lang="en">Your goal, even if it’s still vague</span><textarea name="Objectif" rows="3" required></textarea></label>
+<label><span lang="fr">Ton prénom</span><span lang="en">Your first name</span><input name="Prénom" required autocomplete="given-name"></label>
+<label><span lang="fr">Ton courriel ou ton @ Instagram</span><span lang="en">Your email or Instagram @</span><input name="Contact" required autocapitalize="none"></label>
+<p id="msg" class="err" role="alert"></p><button type="submit" class="btn" id="go"><span lang="fr">Envoyer à Dominic</span><span lang="en">Send to Dominic</span></button><p class="hint" style="margin-top:14px"><span lang="fr">J’utilise ces renseignements seulement pour te répondre. <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></span><span lang="en">I only use this information to reply to you. <a href="confidentialite.html" target="_blank" rel="noopener">Privacy policy</a></span></p></form>
+<div id="ok" hidden><h1 tabindex="-1"><span lang="fr">C’est noté !</span><span lang="en">Got it!</span></h1><p lang="fr">Je te réécris bientôt. Tu l’as dit, là : plus moyen de reculer.</p><p lang="en">I’ll write to you soon. You said it out loud, so no backing out now.</p></div>
+<div class="links"><a class="btn alt" href="/#forfaits"><span lang="fr">Voir les forfaits</span><span lang="en">See the plans</span></a><a class="btn alt" href="/#coach"><span lang="fr">Qui est ton coach</span><span lang="en">Meet your coach</span></a></div>
+</main>
+<script>
+const root=document.documentElement,$=i=>document.getElementById(i);
+function setL(l){root.dataset.l=l;root.lang=l;try{localStorage.setItem('ce-lang',l)}catch(e){}document.querySelectorAll('option[data-en]').forEach(o=>{o.dataset.fr??=o.textContent;o.textContent=o.dataset[l]})}
+let st=new URLSearchParams(location.search).get('lang');if(!st)try{st=localStorage.getItem('ce-lang')}catch(e){}
+setL(st==='en'?'en':'fr');
+$('lang').onclick=()=>setL(root.dataset.l==='fr'?'en':'fr');
+async function send(f){const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0}
+const f=$('f');
+f.onsubmit=async e=>{e.preventDefault();$('go').disabled=true;$('msg').textContent='';try{await send(f);f.hidden=$('top').hidden=true;$('ok').hidden=false;$('ok').firstElementChild.focus()}catch(_){$('msg').textContent=root.dataset.l==='fr'?"L'envoi n'a pas marché. Réessaie dans un instant.":'Sending failed. Please try again in a moment.'}$('go').disabled=false};
+</script>
+</body>
+</html>
