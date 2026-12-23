@@ -1,0 +1,10 @@
+# Static site: no build command, the repository root is published as is.
+[build]
+  publish = "."
+
+# Keep Netlify Forms detection on for every deploy.
+[build.processing]
+  ignore_html_forms = false
+
+[build.processing.html]
+  pretty_urls = true
