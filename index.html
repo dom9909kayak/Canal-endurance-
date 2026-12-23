@@ -214,6 +214,7 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
   <p lang="fr">Écris-moi quelques lignes sur ton objectif et je te reviens pour planifier la rencontre de départ.</p>
   <p lang="en">Tell me a bit about your goal and I'll get back to you to set up the kickoff meeting.</p>
   <p><span lang="fr">Ou écris-moi directement : </span><span lang="en">Or email me directly: </span><a href="mailto:canalendurance1@gmail.com" style="font-weight:600">canalendurance1@gmail.com</a></p>
+  <!-- Netlify Forms: Netlify registers this form from the static HTML at deploy time. Every field the script sends needs an input with the same name here. -->
   <form class="form" id="f" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="contact"><p hidden><label>Ne pas remplir <input name="bot-field"></label></p>
     <label><span lang="fr">Nom</span><span lang="en">Name</span><input id="nom" name="nom" required autocomplete="name"></label>
