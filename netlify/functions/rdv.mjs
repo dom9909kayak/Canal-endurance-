@@ -40,6 +40,9 @@ function heures(d, s, m, pris, maintenant) {
 const ics = s => String(s).replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, '\\n');
 const utc = ms => new Date(ms).toISOString().replace(/[-:]|\.\d+/g, '');
 
+// Avertit le script Google : il relit le rendez-vous ici, puis l'ajoute ou le retire de l'agenda.
+const avertir = (context, r) => { if (dispo.agenda && context.waitUntil) context.waitUntil(fetch(dispo.agenda, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ d: r.d, id: r.id, k: r.k }) }).then(x => { if (!x.ok) console.error('agenda', x.status); }).catch(e => console.error('agenda', e))); };
+
 export default async (req, context) => {
   const store = getStore({ name: context.deploy?.context === 'production' ? 'rdv' : 'rdv-test', consistency: 'strong' });
   const url = new URL(req.url), q = url.searchParams, maintenant = Date.now();
@@ -62,6 +65,8 @@ export default async (req, context) => {
           `SUMMARY:${ics('Canal Endurance – ' + s[r.lang])}`, `LOCATION:${ics(r.adresse || '')}`, `DESCRIPTION:${ics(notes)}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'TRIGGER:-PT4H', 'DESCRIPTION:Canal Endurance', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
         return new Response(corps.join('\r\n') + '\r\n', { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'attachment; filename="canal-endurance.ics"', 'Cache-Control': 'no-store' } });
       }
+      // Lu par le script Google Agenda (mêmes renseignements que le fichier .ics)
+      if (q.has('agenda')) return json({ titre: `${s.fr} – ${r.nom}`, debut, fin: debut + r.m * 6e4, lieu: r.adresse || '', notes: [r.tel, r.courriel, r.prix ? r.prix.toFixed(2) + ' $' + (r.rabais ? ' (rabais Build/Peak : à vérifier)' : '') : '', r.note, `${url.origin}/rendez-vous?d=${r.d}&id=${r.id}&k=${r.k}`].filter(Boolean).join('\n') });
       return json({ s: r.s, m: r.m, d: r.d, t: r.t, prix: r.prix, annulable: debut - maintenant >= dispo.annulationHeures * 36e5 });
     }
     const s = SERVICES[q.get('s')], m = +q.get('m');
@@ -85,6 +90,7 @@ export default async (req, context) => {
     if (instant(r.d, r.t) - maintenant < dispo.annulationHeures * 36e5) return json({ erreur: 'tard' }, 409);
     await store.delete(`b/${r.d}/${r.id}`);
     for (const c of cases(SERVICES[r.s], r.m, r.t)) await store.delete(`c/${r.d}/${c}`);
+    avertir(context, r);
     return json({ ok: true, nom: r.nom, courriel: r.courriel, tel: r.tel, service: SERVICES[r.s].fr });
   }
 
@@ -115,6 +121,7 @@ export default async (req, context) => {
     }
     const plein = s.durees[m], rabais = !!(plein && b.rabais), prix = plein ? plein * (rabais ? 1 - RABAIS : 1) : null;
     await store.setJSON(`b/${d}/${id}`, { id, k, s: b.s, m, d, t, nom, courriel, tel, adresse, note, rabais, prix, lang: b.lang === 'en' ? 'en' : 'fr' });
+    avertir(context, { d, id, k });
     return json({ ok: true, id, k, prix, service: s.fr });
   } catch (e) { await relacher(); console.error(e); return json({ erreur: 'serveur' }, 500); }
 };

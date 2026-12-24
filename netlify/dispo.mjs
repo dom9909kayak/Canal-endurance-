@@ -16,6 +16,8 @@ export default {
   bloque: {},
   // Secteurs pour les massages à domicile (mêmes noms que dans rendez-vous.html)
   secteurs: ['Lachine', 'Dorval', 'Pointe-Claire', 'LaSalle', 'Verdun', 'Saint-Henri', 'Griffintown'],
+  // Adresse du script Google qui met l'agenda à jour (vide = désactivé)
+  agenda: '',
   preavisHeures: 24,
   annulationHeures: 3,
   joursAffiches: 28,
