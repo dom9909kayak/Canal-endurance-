@@ -45,7 +45,8 @@ a{color:inherit}
 nav{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}
 nav b{font-family:Archivo,sans-serif;font-weight:900;font-size:19px;margin-right:auto}
 nav .links{display:flex;gap:4px;overflow-x:auto}
-@media(max-width:600px){nav .links{order:3;width:100%}}
+nav .links a{flex:none}
+@media(max-width:600px){nav .links{order:3;width:100%;justify-content:space-between;gap:0}nav .links a{padding:10px 8px}nav .links a[href="#approche"]{display:none}}
 nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;white-space:nowrap}
 nav .links a:hover{background:#ffffff22}
 #lang{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #fff;background:none;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
