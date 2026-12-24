@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rendez-vous – Canal Endurance</title>
-<meta name="description" content="Réserve une rencontre de coaching ou un massage avec Dominic, selon ses disponibilités.">
+<meta name="description" content="Réserve une rencontre de coaching, un test de lactate ou un massage avec Dominic, selon ses disponibilités.">
 <meta property="og:title" content="Prends rendez-vous avec Canal Endurance">
 <meta property="og:image" content="https://canalendurance.com/og-image.png">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -64,6 +64,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 <fieldset class="opts two"><legend class="lab"><span lang="fr">Pour quoi ?</span><span lang="en">What for?</span></legend>
 <label class="opt"><input type="radio" name="type" value="rencontre" checked><span><span lang="fr">Rencontre de coaching</span><span lang="en">Coaching meeting</span><small><span lang="fr">30 min, gratuite ou comprise dans ton forfait</span><span lang="en">30 min, free or included in your plan</span></small></span></label>
 <label class="opt"><input type="radio" name="type" value="massage"><span><span lang="fr">Massage</span><span lang="en">Massage</span><small><span lang="fr">60 ou 90 min, dès 70 $</span><span lang="en">60 or 90 min, from $70</span></small></span></label>
+<label class="opt" style="grid-column:1/-1"><input type="radio" name="type" value="lactate"><span><span lang="fr">Test de lactate</span><span lang="en">Lactate test</span><small><span lang="fr">Course sur tapis, environ 1 h, rapport inclus, dès 125 $</span><span lang="en">Treadmill running, about 1 h, report included, from $125</span></small></span></label>
 </fieldset>
 <fieldset class="opts" id="ou-rencontre"><legend class="lab"><span lang="fr">Comment on se parle ?</span><span lang="en">How do we talk?</span></legend>
 <label class="opt"><input type="radio" name="mode" value="rencontre-video" checked><span><span lang="fr">Vidéo</span><span lang="en">Video</span></span></label>
@@ -81,6 +82,10 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 </fieldset>
 <label class="chk"><input type="checkbox" id="rabais"><span><span lang="fr">Je suis un athlète Build ou Peak (25 % de rabais)</span><span lang="en">I’m a Build or Peak athlete (25% off)</span></span></label>
 </div>
+<fieldset class="opts two" id="ou-lactate" hidden><legend class="lab"><span lang="fr">Où ?</span><span lang="en">Where?</span></legend>
+<label class="opt"><input type="radio" name="lieu-test" value="lactate-lachine" checked><span><span lang="fr">À Lachine</span><span lang="en">In Lachine</span><small><span lang="fr">125 $, je t’envoie l’adresse</span><span lang="en">$125, I send you the address</span></small></span></label>
+<label class="opt"><input type="radio" name="lieu-test" value="lactate-domicile"><span><span lang="fr">Chez toi</span><span lang="en">At your place</span><small><span lang="fr">175 $, il te faut un tapis roulant</span><span lang="en">$175, you need a treadmill</span></small></span></label>
+</fieldset>
 <h2 id="quand"><span lang="fr">Quand ?</span><span lang="en">When?</span></h2>
 <p id="etat" class="mute" role="status"></p>
 <div id="jours" role="group" aria-labelledby="quand"></div>
@@ -91,17 +96,18 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 <label><span lang="fr">Ton nom</span><span lang="en">Your name</span><input id="nom" required maxlength="80" autocomplete="name"></label>
 <label><span lang="fr">Ton courriel</span><span lang="en">Your email</span><input id="courriel" type="email" required maxlength="120" autocomplete="email"></label>
 <label><span lang="fr">Ton cellulaire</span><span lang="en">Your phone number</span><input id="tel" type="tel" required maxlength="30" autocomplete="tel"></label>
-<label id="l-secteur"><span lang="fr">Ton secteur</span><span lang="en">Your area</span><span class="hint"><span lang="fr">Tu habites ailleurs ? Choisis « À mon local » plus haut, ou écris-moi à canalendurance1@gmail.com.</span><span lang="en">Live elsewhere? Pick “At my location” above, or write to canalendurance1@gmail.com.</span></span><select id="secteur"><option value="">–</option><option>Lachine</option><option>Dorval</option><option>Pointe-Claire</option><option>LaSalle</option><option>Verdun</option><option>Saint-Henri</option><option>Griffintown</option></select></label>
-<label id="l-adresse"><span lang="fr">Adresse du massage</span><span lang="en">Massage address</span><input id="adresse" maxlength="200" autocomplete="street-address"></label>
+<label id="l-secteur"><span lang="fr">Ton secteur</span><span lang="en">Your area</span><span class="hint"><span lang="fr">Tu habites ailleurs ? Choisis Lachine plus haut, ou écris-moi à canalendurance1@gmail.com.</span><span lang="en">Live elsewhere? Pick Lachine above, or write to canalendurance1@gmail.com.</span></span><select id="secteur"><option value="">–</option><option>Lachine</option><option>Dorval</option><option>Pointe-Claire</option><option>LaSalle</option><option>Verdun</option><option>Saint-Henri</option><option>Griffintown</option></select></label>
+<label id="l-adresse"><span lang="fr">Ton adresse</span><span lang="en">Your address</span><input id="adresse" maxlength="200" autocomplete="street-address"></label>
 <label><span lang="fr">Un mot pour moi (facultatif)</span><span lang="en">A note for me (optional)</span><span class="hint"><span lang="fr">Pas de renseignements de santé ici : on en parle de vive voix.</span><span lang="en">No health information here: we’ll talk about it directly.</span></span><textarea id="note" rows="2" maxlength="500"></textarea></label>
 <p hidden><label>Ne pas remplir <input id="site" tabindex="-1" autocomplete="off"></label></p>
 <p id="msg" class="err" role="alert"></p>
 <button class="btn" id="go"><span lang="fr">Confirmer le rendez-vous</span><span lang="en">Confirm the booking</span></button>
-<p class="hint" style="margin-top:14px"><span lang="fr">Annulation sans frais jusqu’à 3 h avant. Un massage se paie après le service. J’utilise tes renseignements seulement pour ce rendez-vous. <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></span><span lang="en">Free cancellation up to 3 h before. Massages are paid after the service. I only use your information for this booking. <a href="confidentialite.html" target="_blank" rel="noopener">Privacy policy</a></span></p>
+<p class="hint" style="margin-top:14px"><span lang="fr">Annulation sans frais jusqu’à 3 h avant. Un massage ou un test se paie après. J’utilise tes renseignements seulement pour ce rendez-vous. <a href="confidentialite.html" target="_blank" rel="noopener">Politique de confidentialité</a></span><span lang="en">Free cancellation up to 3 h before. Massages and tests are paid afterwards. I only use your information for this booking. <a href="confidentialite.html" target="_blank" rel="noopener">Privacy policy</a></span></p>
 </div>
 </form>
 <div id="ok" hidden><h1 tabindex="-1"><span lang="fr">C’est réservé !</span><span lang="en">You’re booked!</span></h1><div class="box"><dl class="det"></dl></div>
 <p id="avis" class="err" hidden><span lang="fr">Ta place est réservée, mais l’avis ne m’est pas parvenu. Écris-moi à canalendurance1@gmail.com pour confirmer.</span><span lang="en">Your spot is booked, but I wasn’t notified. Please write to canalendurance1@gmail.com to confirm.</span></p>
+<p id="ok-test" class="box" hidden><span lang="fr">Je t’envoie bientôt <span id="ok-adr">l’adresse et </span>ta fiche de préparation, avec le questionnaire et le consentement à remplir avant le test.</span><span lang="en">I’ll soon send you <span id="ok-adr-en">the address and </span>your preparation sheet, with the questionnaire and consent form to fill in before the test.</span></p>
 <p><span lang="fr">Tu ne recevras pas de courriel automatique. Ajoute le rendez-vous à ton calendrier : le lien pour annuler y est inclus.</span><span lang="en">You won’t get an automatic email. Add the booking to your calendar: the link to cancel is in it.</span></p>
 <div class="stack"><a class="btn" id="cal"><span lang="fr">Ajouter à mon calendrier</span><span lang="en">Add to my calendar</span></a><button type="button" class="btn alt" id="copie"><span lang="fr">Copier le lien pour annuler</span><span lang="en">Copy the cancel link</span></button></div></div>
 <div id="gere" hidden><h1><span lang="fr">Ton rendez-vous</span><span lang="en">Your booking</span></h1><div class="box"><dl class="det"></dl></div>
@@ -115,19 +121,19 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 <script>
 const root=document.documentElement,$=i=>document.getElementById(i),API='/api/rdv',P=new URLSearchParams(location.search);
 const L=()=>root.dataset.l,tr=(f,e)=>L()==='fr'?f:e;
-const NOM={'rencontre-video':['Rencontre de coaching, en vidéo','Coaching meeting, by video'],'rencontre-tel':['Rencontre de coaching, au téléphone','Coaching meeting, by phone'],'rencontre-personne':['Rencontre de coaching, en personne','Coaching meeting, in person'],'massage-domicile':['Massage à domicile','Massage at your home'],'massage-local':['Massage au local de Lachine','Massage at my Lachine location']};
+const NOM={'rencontre-video':['Rencontre de coaching, en vidéo','Coaching meeting, by video'],'rencontre-tel':['Rencontre de coaching, au téléphone','Coaching meeting, by phone'],'rencontre-personne':['Rencontre de coaching, en personne','Coaching meeting, in person'],'massage-domicile':['Massage à domicile','Massage at your home'],'massage-local':['Massage au local de Lachine','Massage at my Lachine location'],'lactate-lachine':['Test de lactate à Lachine','Lactate test in Lachine'],'lactate-domicile':['Test de lactate chez toi','Lactate test at your place']};
 const jour=(d,o)=>new Intl.DateTimeFormat(tr('fr-CA','en-CA'),{timeZone:'UTC',...o}).format(new Date(d+'T12:00:00Z'));
 const long=d=>jour(d,{weekday:'long',day:'numeric',month:'long'});
 const heure=t=>{const[h,m]=t.split(':');return L()==='fr'?+h+' h'+(m==='00'?'':' '+m):(h%12||12)+':'+m+(h<12?' a.m.':' p.m.')};
 const argent=p=>{const v=p%1?p.toFixed(2):String(p);return L()==='fr'?v.replace('.',',')+' $':'$'+v};
 const val=n=>document.querySelector(`input[name=${n}]:checked`).value;
 let jours=[],D=null,T=null,vu=null,tour=0;
-const choix=()=>{const x=val('type')==='massage';return{s:x?val('lieu'):val('mode'),m:x?+val('duree'):30}};
-const prix=()=>{const c=choix();return c.s.startsWith('massage')?(c.m===90?105:70)*($('rabais').checked?.75:1):null};
+const choix=()=>{const x=val('type');return x==='massage'?{s:val('lieu'),m:+val('duree')}:x==='lactate'?{s:val('lieu-test'),m:60}:{s:val('mode'),m:30}};
+const prix=()=>{const c=choix();return c.s.startsWith('massage')?(c.m===90?105:70)*($('rabais').checked?.75:1):{'lactate-lachine':125,'lactate-domicile':175}[c.s]??null};
 function detail(r){return[[tr('Service','Service'),NOM[r.s][L()==='fr'?0:1]],['Date',long(r.d)],[tr('Heure','Time'),heure(r.t)],[tr('Durée','Length'),r.m+' min'],...(r.prix?[[tr('Prix','Price'),argent(r.prix)]]:[])]}
 function dessine(){
-  const m=val('type')==='massage',c=choix();
-  $('ou-massage').hidden=!m;$('ou-rencontre').hidden=m;$('l-adresse').hidden=c.s!=='massage-domicile';$('adresse').required=$('secteur').required=c.s==='massage-domicile';$('l-secteur').hidden=$('l-adresse').hidden;
+  const x=val('type'),c=choix(),dom=c.s.endsWith('-domicile');
+  $('ou-massage').hidden=x!=='massage';$('ou-rencontre').hidden=x!=='rencontre';$('ou-lactate').hidden=x!=='lactate';$('l-adresse').hidden=$('l-secteur').hidden=!dom;$('adresse').required=$('secteur').required=dom;
   $('jours').replaceChildren(...jours.map(j=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',j.d===D);b.setAttribute('aria-label',long(j.d));b.innerHTML=`${jour(j.d,{weekday:'short'})}<b>${+j.d.slice(8)}</b>${jour(j.d,{month:'short'})}`;b.onclick=()=>{D=j.d;T=null;const x=$('jours').scrollLeft;dessine();$('jours').scrollLeft=x;$('jours').querySelector('[aria-pressed=true]').focus({preventScroll:true})};return b}));
   $('heures').replaceChildren(...((jours.find(j=>j.d===D)||{h:[]}).h.map(t=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',t===T);b.textContent=heure(t);b.onclick=()=>{T=t;const x=$('jours').scrollLeft;dessine();$('jours').scrollLeft=x;$('infos').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};return b})));
   $('infos').hidden=!T;
@@ -145,17 +151,18 @@ async function avise(o){for(let i=0;i<3;i++){try{const r=await fetch('/',{method
 function montre(i){for(const x of['top','f','ok','gere','fini','perdu'])$(x).hidden=x!==i&&!(i==='f'&&x==='top');scrollTo(0,0);$(i).querySelector('[tabindex="-1"]')?.focus({preventScroll:true})}
 function setL(l){root.dataset.l=l;root.lang=l;try{localStorage.setItem('ce-lang',l)}catch(e){}dessine()}
 let st=P.get('lang');if(!st)try{st=localStorage.getItem('ce-lang')}catch(e){}
-if(P.get('service')==='massage')document.querySelector('input[value=massage]').checked=true;
+if(['massage','lactate'].includes(P.get('service')))document.querySelector(`input[value=${P.get('service')}]`).checked=true;
+if(P.get('service')==='lactate'&&P.get('lieu')==='domicile')document.querySelector('input[value=lactate-domicile]').checked=true;
 setL(st==='en'?'en':'fr');
 $('lang').onclick=()=>setL(L()==='fr'?'en':'fr');
 document.querySelectorAll('#f input[type=radio]').forEach(e=>e.onchange=charge);$('rabais').onchange=dessine;
 $('f').onsubmit=async e=>{e.preventDefault();if(!T)return;$('go').disabled=true;$('msg').textContent='';
-  const c=choix(),o={...c,d:D,t:T,lang:L(),rabais:c.s.startsWith('massage')&&$('rabais').checked,adresse:c.s==='massage-domicile'?$('adresse').value:'',secteur:$('secteur').value};for(const i of['nom','courriel','tel','note','site'])o[i]=$(i).value;
+  const c=choix(),o={...c,d:D,t:T,lang:L(),rabais:c.s.startsWith('massage')&&$('rabais').checked,adresse:c.s.endsWith('-domicile')?$('adresse').value:'',secteur:$('secteur').value};for(const i of['nom','courriel','tel','note','site'])o[i]=$(i).value;
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}),j=await r.json().catch(()=>({}));
     if(r.ok){const u=`d=${o.d}&id=${j.id}&k=${j.k}`,lien=`${location.origin}/rendez-vous?${u}`,cal=`${location.origin}${API}?ics&${u}`;
       vu={...o,prix:j.prix};$('cal').href=cal;$('copie').onclick=async()=>{try{await navigator.clipboard.writeText(lien);$('copie').textContent=tr('Lien copié','Link copied')}catch(_){prompt(tr('Copie ce lien','Copy this link'),lien)}};dessine();
-      const envoye=await avise({Statut:'Nouveau rendez-vous','Numéro':j.id,Service:j.service,Date:o.d,Heure:o.t,'Durée':o.m+' min',Prix:j.prix?j.prix.toFixed(2)+' $'+(o.rabais?' (rabais Build/Peak : à vérifier)':''):'-',Nom:o.nom,Courriel:o.courriel,Cellulaire:o.tel,Adresse:o.adresse?o.adresse+', '+o.secteur:o.s==='massage-local'?'Lachine, Montréal':'-',Note:o.note||'-','Ajouter au calendrier':cal,'Voir ou annuler':lien});
-      $('avis').hidden=envoye;montre('ok')}
+      const envoye=await avise({Statut:'Nouveau rendez-vous','Numéro':j.id,Service:j.service,Date:o.d,Heure:o.t,'Durée':o.m+' min',Prix:j.prix?j.prix.toFixed(2)+' $'+(o.rabais?' (rabais Build/Peak : à vérifier)':''):'-',Nom:o.nom,Courriel:o.courriel,Cellulaire:o.tel,Adresse:o.adresse?o.adresse+', '+o.secteur:/local|lachine/.test(o.s)?'Lachine, Montréal':'-',Note:o.note||'-','Ajouter au calendrier':cal,'Voir ou annuler':lien});
+      $('avis').hidden=envoye;$('ok-test').hidden=!o.s.startsWith('lactate');$('ok-adr').hidden=$('ok-adr-en').hidden=o.s!=='lactate-lachine';montre('ok')}
     else if(j.erreur==='pris'){await charge();$('etat').textContent=tr('Cette heure vient d’être prise. Choisis-en une autre.','That time was just taken. Please pick another.');$('quand').scrollIntoView()}
     else $('msg').textContent=j.erreur==='champs'?tr('Vérifie ton nom, ton courriel, ton cellulaire (10 chiffres) et l’adresse.','Check your name, email, phone (10 digits) and address.'):j.erreur==='max'?tr('Tu as déjà 4 rendez-vous à venir. Écris-moi pour en ajouter.','You already have 4 upcoming bookings. Write to me to add more.'):tr('Ça n’a pas marché. Réessaie dans un instant.','That didn’t work. Please try again in a moment.');
   }catch(_){$('msg').textContent=tr('Ça n’a pas marché. Réessaie dans un instant.','That didn’t work. Please try again in a moment.')}

@@ -8,7 +8,10 @@ const SERVICES = {
   'rencontre-personne': { fr: 'Rencontre de coaching (en personne)', en: 'Coaching meeting (in person)', durees: { 30: null }, av: 30, ap: 30 },
   'massage-domicile': { fr: 'Massage à domicile', en: 'Massage at your home', durees: { 60: 70, 90: 105 }, av: 30, ap: 30 },
   'massage-local': { fr: 'Massage au local (Lachine)', en: 'Massage at my location (Lachine)', durees: { 60: 70, 90: 105 }, av: 0, ap: 30 },
+  'lactate-lachine': { fr: 'Test de lactate (Lachine)', en: 'Lactate test (Lachine)', durees: { 60: 125 }, av: 0, ap: 30 },
+  'lactate-domicile': { fr: 'Test de lactate chez le client', en: 'Lactate test at your place', durees: { 60: 175 }, av: 30, ap: 30 },
 };
+const chezClient = s => s.endsWith('-domicile'), aLachine = s => s === 'massage-local' || s === 'lactate-lachine';
 const PAS = 30, RABAIS = 0.25, ZONE = 'America/Toronto';
 const min = t => +t.slice(0, 2) * 60 + +t.slice(3);
 const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
@@ -96,9 +99,9 @@ export default async (req, context) => {
 
   const txt = (v, n) => String(v ?? '').trim().slice(0, n);
   const s = SERVICES[b.s], m = +b.m, d = String(b.d), t = String(b.t);
-  const nom = txt(b.nom, 80), courriel = txt(b.courriel, 120).toLowerCase(), tel = txt(b.tel, 30), rue = txt(b.adresse, 200), secteur = txt(b.secteur, 40), adresse = b.s === 'massage-domicile' && rue ? `${rue}, ${secteur}` : b.s === 'massage-local' ? 'Lachine, Montréal' : '', note = txt(b.note, 500);
+  const nom = txt(b.nom, 80), courriel = txt(b.courriel, 120).toLowerCase(), tel = txt(b.tel, 30), rue = txt(b.adresse, 200), secteur = txt(b.secteur, 40), adresse = s && chezClient(b.s) && rue ? `${rue}, ${secteur}` : aLachine(b.s) ? 'Lachine, Montréal' : '', note = txt(b.note, 500);
   if (b.site || !s || !(m in s.durees) || !/^\d{4}-\d\d-\d\d$/.test(d) || !/^\d\d:\d\d$/.test(t)) return json({ erreur: 'donnees' }, 400);
-  if (!nom || !/^\S+@\S+\.\S+$/.test(courriel) || tel.replace(/\D/g, '').length < 10 || (b.s === 'massage-domicile' && !(rue && dispo.secteurs.includes(secteur)))) return json({ erreur: 'champs' }, 400);
+  if (!nom || !/^\S+@\S+\.\S+$/.test(courriel) || tel.replace(/\D/g, '').length < 10 || (chezClient(b.s) && !(rue && dispo.secteurs.includes(secteur)))) return json({ erreur: 'champs' }, 400);
   const auj = local(maintenant).d;
   if (d < auj || d > plusJours(auj, dispo.joursAffiches) || !heures(d, s, m, await clesPrises(), maintenant).includes(t)) return json({ erreur: 'pris' }, 409);
 
@@ -119,7 +122,7 @@ export default async (req, context) => {
       if (!modified) { await relacher(); return json({ erreur: 'pris' }, 409); }
       eues.push(`c/${d}/${c}`);
     }
-    const plein = s.durees[m], rabais = !!(plein && b.rabais), prix = plein ? plein * (rabais ? 1 - RABAIS : 1) : null;
+    const plein = s.durees[m], rabais = !!(plein && b.rabais && b.s.startsWith('massage')), prix = plein ? plein * (rabais ? 1 - RABAIS : 1) : null;
     await store.setJSON(`b/${d}/${id}`, { id, k, s: b.s, m, d, t, nom, courriel, tel, adresse, note, rabais, prix, lang: b.lang === 'en' ? 'en' : 'fr' });
     avertir(context, { d, id, k });
     return json({ ok: true, id, k, prix, service: s.fr });
