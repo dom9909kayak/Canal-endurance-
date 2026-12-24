@@ -7,7 +7,7 @@ const SERVICES = {
   'rencontre-tel': { fr: 'Rencontre de coaching (téléphone)', en: 'Coaching meeting (phone)', durees: { 30: null }, av: 0, ap: 0 },
   'rencontre-personne': { fr: 'Rencontre de coaching (en personne)', en: 'Coaching meeting (in person)', durees: { 30: null }, av: 30, ap: 30 },
   'massage-domicile': { fr: 'Massage à domicile', en: 'Massage at your home', durees: { 60: 70, 90: 105 }, av: 30, ap: 30 },
-  'massage-local': { fr: 'Massage en local', en: 'Massage at my location', durees: { 60: 70, 90: 105 }, av: 0, ap: 30 },
+  'massage-local': { fr: 'Massage au local (Lachine)', en: 'Massage at my location (Lachine)', durees: { 60: 70, 90: 105 }, av: 0, ap: 30 },
 };
 const PAS = 30, RABAIS = 0.25, ZONE = 'America/Toronto';
 const min = t => +t.slice(0, 2) * 60 + +t.slice(3);
@@ -90,7 +90,7 @@ export default async (req, context) => {
 
   const txt = (v, n) => String(v ?? '').trim().slice(0, n);
   const s = SERVICES[b.s], m = +b.m, d = String(b.d), t = String(b.t);
-  const nom = txt(b.nom, 80), courriel = txt(b.courriel, 120).toLowerCase(), tel = txt(b.tel, 30), rue = txt(b.adresse, 200), secteur = txt(b.secteur, 40), adresse = b.s === 'massage-domicile' && rue ? `${rue}, ${secteur}` : '', note = txt(b.note, 500);
+  const nom = txt(b.nom, 80), courriel = txt(b.courriel, 120).toLowerCase(), tel = txt(b.tel, 30), rue = txt(b.adresse, 200), secteur = txt(b.secteur, 40), adresse = b.s === 'massage-domicile' && rue ? `${rue}, ${secteur}` : b.s === 'massage-local' ? 'Lachine, Montréal' : '', note = txt(b.note, 500);
   if (b.site || !s || !(m in s.durees) || !/^\d{4}-\d\d-\d\d$/.test(d) || !/^\d\d:\d\d$/.test(t)) return json({ erreur: 'donnees' }, 400);
   if (!nom || !/^\S+@\S+\.\S+$/.test(courriel) || tel.replace(/\D/g, '').length < 10 || (b.s === 'massage-domicile' && !(rue && dispo.secteurs.includes(secteur)))) return json({ erreur: 'champs' }, 400);
   const auj = local(maintenant).d;
