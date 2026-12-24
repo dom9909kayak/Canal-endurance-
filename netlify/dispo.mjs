@@ -14,6 +14,8 @@ export default {
   ferme: ['2026-12-24', '2026-12-25', '2026-12-31', '2027-01-01'],
   // Plages bloquées un jour précis, ex. : '2027-01-05': [['19:00', '20:30']]
   bloque: {},
+  // Secteurs pour les massages à domicile (mêmes noms que dans rendez-vous.html)
+  secteurs: ['Lachine', 'Dorval', 'Pointe-Claire', 'LaSalle', 'Verdun', 'Saint-Henri', 'Griffintown'],
   preavisHeures: 24,
   annulationHeures: 3,
   joursAffiches: 28,

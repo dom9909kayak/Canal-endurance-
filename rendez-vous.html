@@ -72,7 +72,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 </fieldset>
 <div id="ou-massage" hidden>
 <fieldset class="opts two"><legend class="lab"><span lang="fr">Où ?</span><span lang="en">Where?</span></legend>
-<label class="opt"><input type="radio" name="lieu" value="massage-domicile" checked><span><span lang="fr">À domicile</span><span lang="en">At your home</span><small><span lang="fr">Je me déplace chez toi</span><span lang="en">I come to you</span></small></span></label>
+<label class="opt"><input type="radio" name="lieu" value="massage-domicile" checked><span><span lang="fr">À domicile</span><span lang="en">At your home</span><small><span lang="fr">Lachine à Griffintown</span><span lang="en">Lachine to Griffintown</span></small></span></label>
 <label class="opt"><input type="radio" name="lieu" value="massage-local"><span><span lang="fr">En local</span><span lang="en">At my location</span><small><span lang="fr">Je te confirme l’adresse</span><span lang="en">I confirm the address</span></small></span></label>
 </fieldset>
 <fieldset class="opts two"><legend class="lab"><span lang="fr">Durée</span><span lang="en">Length</span></legend>
@@ -91,6 +91,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 <label><span lang="fr">Ton nom</span><span lang="en">Your name</span><input id="nom" required maxlength="80" autocomplete="name"></label>
 <label><span lang="fr">Ton courriel</span><span lang="en">Your email</span><input id="courriel" type="email" required maxlength="120" autocomplete="email"></label>
 <label><span lang="fr">Ton cellulaire</span><span lang="en">Your phone number</span><input id="tel" type="tel" required maxlength="30" autocomplete="tel"></label>
+<label id="l-secteur"><span lang="fr">Ton secteur</span><span lang="en">Your area</span><span class="hint"><span lang="fr">Tu habites ailleurs ? Choisis « En local » plus haut, ou écris-moi à canalendurance1@gmail.com.</span><span lang="en">Live elsewhere? Pick “At my location” above, or write to canalendurance1@gmail.com.</span></span><select id="secteur"><option value="">–</option><option>Lachine</option><option>Dorval</option><option>Pointe-Claire</option><option>LaSalle</option><option>Verdun</option><option>Saint-Henri</option><option>Griffintown</option></select></label>
 <label id="l-adresse"><span lang="fr">Adresse du massage</span><span lang="en">Massage address</span><input id="adresse" maxlength="200" autocomplete="street-address"></label>
 <label><span lang="fr">Un mot pour moi (facultatif)</span><span lang="en">A note for me (optional)</span><span class="hint"><span lang="fr">Pas de renseignements de santé ici : on en parle de vive voix.</span><span lang="en">No health information here: we’ll talk about it directly.</span></span><textarea id="note" rows="2" maxlength="500"></textarea></label>
 <p hidden><label>Ne pas remplir <input id="site" tabindex="-1" autocomplete="off"></label></p>
@@ -109,7 +110,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:va
 <div id="fini" hidden><h1 tabindex="-1"><span lang="fr">C’est annulé.</span><span lang="en">It’s cancelled.</span></h1><a class="btn" href="/rendez-vous"><span lang="fr">Choisir une autre heure</span><span lang="en">Pick another time</span></a></div>
 <div id="perdu" hidden><h1><span lang="fr">Rendez-vous introuvable</span><span lang="en">Booking not found</span></h1><p><span lang="fr">Il a peut-être déjà été annulé.</span><span lang="en">It may already be cancelled.</span></p><a class="btn" href="/rendez-vous"><span lang="fr">Prendre rendez-vous</span><span lang="en">Book a time</span></a></div>
 <!-- Netlify Forms : envoie l'avis à Dominic. Chaque champ envoyé par le script doit exister ici. -->
-<form name="rendez-vous" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="Statut"><input name="Service"><input name="Date"><input name="Heure"><input name="Durée"><input name="Prix"><input name="Nom"><input name="Courriel"><input name="Cellulaire"><input name="Adresse"><input name="Note"><input name="Ajouter au calendrier"><input name="Voir ou annuler"></form>
+<form name="rendez-vous" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="Statut"><input name="Numéro"><input name="Service"><input name="Date"><input name="Heure"><input name="Durée"><input name="Prix"><input name="Nom"><input name="Courriel"><input name="Cellulaire"><input name="Adresse"><input name="Note"><input name="Ajouter au calendrier"><input name="Voir ou annuler"></form>
 </main>
 <script>
 const root=document.documentElement,$=i=>document.getElementById(i),API='/api/rdv',P=new URLSearchParams(location.search);
@@ -126,7 +127,7 @@ const prix=()=>{const c=choix();return c.s.startsWith('massage')?(c.m===90?105:7
 function detail(r){return[[tr('Service','Service'),NOM[r.s][L()==='fr'?0:1]],['Date',long(r.d)],[tr('Heure','Time'),heure(r.t)],[tr('Durée','Length'),r.m+' min'],...(r.prix?[[tr('Prix','Price'),argent(r.prix)]]:[])]}
 function dessine(){
   const m=val('type')==='massage',c=choix();
-  $('ou-massage').hidden=!m;$('ou-rencontre').hidden=m;$('l-adresse').hidden=c.s!=='massage-domicile';$('adresse').required=c.s==='massage-domicile';
+  $('ou-massage').hidden=!m;$('ou-rencontre').hidden=m;$('l-adresse').hidden=c.s!=='massage-domicile';$('adresse').required=$('secteur').required=c.s==='massage-domicile';$('l-secteur').hidden=$('l-adresse').hidden;
   $('jours').replaceChildren(...jours.map(j=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',j.d===D);b.setAttribute('aria-label',long(j.d));b.innerHTML=`${jour(j.d,{weekday:'short'})}<b>${+j.d.slice(8)}</b>${jour(j.d,{month:'short'})}`;b.onclick=()=>{D=j.d;T=null;const x=$('jours').scrollLeft;dessine();$('jours').scrollLeft=x;$('jours').querySelector('[aria-pressed=true]').focus({preventScroll:true})};return b}));
   $('heures').replaceChildren(...((jours.find(j=>j.d===D)||{h:[]}).h.map(t=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',t===T);b.textContent=heure(t);b.onclick=()=>{T=t;const x=$('jours').scrollLeft;dessine();$('jours').scrollLeft=x;$('infos').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};return b})));
   $('infos').hidden=!T;
@@ -149,11 +150,11 @@ setL(st==='en'?'en':'fr');
 $('lang').onclick=()=>setL(L()==='fr'?'en':'fr');
 document.querySelectorAll('#f input[type=radio]').forEach(e=>e.onchange=charge);$('rabais').onchange=dessine;
 $('f').onsubmit=async e=>{e.preventDefault();if(!T)return;$('go').disabled=true;$('msg').textContent='';
-  const c=choix(),o={...c,d:D,t:T,lang:L(),rabais:c.s.startsWith('massage')&&$('rabais').checked,adresse:c.s==='massage-domicile'?$('adresse').value:''};for(const i of['nom','courriel','tel','note','site'])o[i]=$(i).value;
+  const c=choix(),o={...c,d:D,t:T,lang:L(),rabais:c.s.startsWith('massage')&&$('rabais').checked,adresse:c.s==='massage-domicile'?$('adresse').value:'',secteur:$('secteur').value};for(const i of['nom','courriel','tel','note','site'])o[i]=$(i).value;
   try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)}),j=await r.json().catch(()=>({}));
     if(r.ok){const u=`d=${o.d}&id=${j.id}&k=${j.k}`,lien=`${location.origin}/rendez-vous?${u}`,cal=`${location.origin}${API}?ics&${u}`;
       vu={...o,prix:j.prix};$('cal').href=cal;$('copie').onclick=async()=>{try{await navigator.clipboard.writeText(lien);$('copie').textContent=tr('Lien copié','Link copied')}catch(_){prompt(tr('Copie ce lien','Copy this link'),lien)}};dessine();
-      const envoye=await avise({Statut:'Nouveau rendez-vous',Service:j.service,Date:o.d,Heure:o.t,'Durée':o.m+' min',Prix:j.prix?j.prix.toFixed(2)+' $'+(o.rabais?' (rabais Build/Peak : à vérifier)':''):'-',Nom:o.nom,Courriel:o.courriel,Cellulaire:o.tel,Adresse:o.adresse||'-',Note:o.note||'-','Ajouter au calendrier':cal,'Voir ou annuler':lien});
+      const envoye=await avise({Statut:'Nouveau rendez-vous','Numéro':j.id,Service:j.service,Date:o.d,Heure:o.t,'Durée':o.m+' min',Prix:j.prix?j.prix.toFixed(2)+' $'+(o.rabais?' (rabais Build/Peak : à vérifier)':''):'-',Nom:o.nom,Courriel:o.courriel,Cellulaire:o.tel,Adresse:o.adresse?o.adresse+', '+o.secteur:'-',Note:o.note||'-','Ajouter au calendrier':cal,'Voir ou annuler':lien});
       $('avis').hidden=envoye;montre('ok')}
     else if(j.erreur==='pris'){await charge();$('etat').textContent=tr('Cette heure vient d’être prise. Choisis-en une autre.','That time was just taken. Please pick another.');$('quand').scrollIntoView()}
     else $('msg').textContent=j.erreur==='champs'?tr('Vérifie ton nom, ton courriel, ton cellulaire (10 chiffres) et l’adresse.','Check your name, email, phone (10 digits) and address.'):j.erreur==='max'?tr('Tu as déjà 4 rendez-vous à venir. Écris-moi pour en ajouter.','You already have 4 upcoming bookings. Write to me to add more.'):tr('Ça n’a pas marché. Réessaie dans un instant.','That didn’t work. Please try again in a moment.');
@@ -162,7 +163,7 @@ $('f').onsubmit=async e=>{e.preventDefault();if(!T)return;$('go').disabled=true;
 if(P.get('id')){const u={d:P.get('d'),id:P.get('id'),k:P.get('k')};$('f').hidden=$('top').hidden=true;
   fetch(`${API}?${new URLSearchParams(u)}`).then(async r=>{if(!r.ok)return montre('perdu');vu=await r.json();dessine();$('g-act').hidden=!vu.annulable;$('g-tard').hidden=vu.annulable;montre('gere')}).catch(()=>montre('perdu'));
   $('annule').onclick=async()=>{$('annule').disabled=true;$('g-msg').textContent='';try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'annuler',...u})}),j=await r.json();if(!r.ok)throw 0;
-    await avise({Statut:'ANNULÉ',Service:j.service,Date:vu.d,Heure:vu.t,'Durée':vu.m+' min',Prix:'-',Nom:j.nom,Courriel:j.courriel,Cellulaire:j.tel,Adresse:'-',Note:'-','Ajouter au calendrier':'-','Voir ou annuler':'-'});montre('fini')}catch(_){$('g-msg').textContent=tr('Ça n’a pas marché. Écris-moi à canalendurance1@gmail.com.','That didn’t work. Write to me at canalendurance1@gmail.com.')}$('annule').disabled=false}
+    await avise({Statut:'ANNULÉ','Numéro':u.id,Service:j.service,Date:vu.d,Heure:vu.t,'Durée':vu.m+' min',Prix:'-',Nom:j.nom,Courriel:j.courriel,Cellulaire:j.tel,Adresse:'-',Note:'-','Ajouter au calendrier':'-','Voir ou annuler':'-'});montre('fini')}catch(_){$('g-msg').textContent=tr('Ça n’a pas marché. Écris-moi à canalendurance1@gmail.com.','That didn’t work. Write to me at canalendurance1@gmail.com.')}$('annule').disabled=false}
 }else charge();
 </script>
 </body>

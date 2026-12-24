@@ -90,9 +90,9 @@ export default async (req, context) => {
 
   const txt = (v, n) => String(v ?? '').trim().slice(0, n);
   const s = SERVICES[b.s], m = +b.m, d = String(b.d), t = String(b.t);
-  const nom = txt(b.nom, 80), courriel = txt(b.courriel, 120).toLowerCase(), tel = txt(b.tel, 30), adresse = txt(b.adresse, 200), note = txt(b.note, 500);
+  const nom = txt(b.nom, 80), courriel = txt(b.courriel, 120).toLowerCase(), tel = txt(b.tel, 30), rue = txt(b.adresse, 200), secteur = txt(b.secteur, 40), adresse = b.s === 'massage-domicile' && rue ? `${rue}, ${secteur}` : '', note = txt(b.note, 500);
   if (b.site || !s || !(m in s.durees) || !/^\d{4}-\d\d-\d\d$/.test(d) || !/^\d\d:\d\d$/.test(t)) return json({ erreur: 'donnees' }, 400);
-  if (!nom || !/^\S+@\S+\.\S+$/.test(courriel) || tel.replace(/\D/g, '').length < 10 || (b.s === 'massage-domicile' && !adresse)) return json({ erreur: 'champs' }, 400);
+  if (!nom || !/^\S+@\S+\.\S+$/.test(courriel) || tel.replace(/\D/g, '').length < 10 || (b.s === 'massage-domicile' && !(rue && dispo.secteurs.includes(secteur)))) return json({ erreur: 'champs' }, 400);
   const auj = local(maintenant).d;
   if (d < auj || d > plusJours(auj, dispo.joursAffiches) || !heures(d, s, m, await clesPrises(), maintenant).includes(t)) return json({ erreur: 'pris' }, 409);
 
