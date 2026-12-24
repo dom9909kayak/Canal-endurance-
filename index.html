@@ -183,6 +183,12 @@ nav .links a:hover{background:#ffffff22}
         <p lang="en">In person with me, to learn proper movement technique in the gym.</p></div>
       <div class="price">50 $<small lang="fr"> / h</small><small lang="en"> / hr</small></div>
     </div>
+    <div class="extra">
+      <div><h3><span lang="fr">Massage</span><span lang="en">Massage</span></h3>
+        <p lang="fr">À domicile ou en local. 25 % de rabais avec le forfait Build ou Peak, donc 52,50 $ / h.</p>
+        <p lang="en">At your home or at my location. 25% off with the Build or Peak plan: $52.50 / hr.</p></div>
+      <div class="price">70 $<small lang="fr"> / h</small><small lang="en"> / hr</small></div>
+    </div>
   </div>
   
 </div></section>
@@ -263,7 +269,7 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
   const root=document.documentElement;
   const tiers=[
     {n:'Base',p:75,s:{fr:"Un bon soutien pour s'entraîner",en:'Solid support for your training'},f:{fr:['Programme mensuel','1 sport au choix : course, vélo ou natation','Mise à jour du plan chaque mois','Questions par courriel ou texto, réponse en 48 h','1 rencontre par mois','Plan vers un objectif, au besoin'],en:['Monthly program','1 sport of your choice: running, cycling or swimming','Plan updated every month','Questions by email or text, reply within 48 h','1 meeting per month','Goal-specific plan, when needed']}},
-    {n:'Build',p:125,top:true,s:{fr:'Un objectif précis en tête',en:'A specific goal in mind'},f:{fr:['Tout le forfait Base','Plan bâti vers ta course objectif','Course, vélo, natation ou triathlon complet','Mise à jour du plan chaque semaine','Analyse de tes séances clés','Plan de course : stratégie d’allure'],en:['Everything in Base','Plan built toward your goal race','Running, cycling, swimming or full triathlon','Plan updated every week','Key session analysis','Race plan: pacing strategy']}},
+    {n:'Build',p:125,top:true,s:{fr:'Un objectif précis en tête',en:'A specific goal in mind'},f:{fr:['Tout le forfait Base','Plan bâti vers ta course objectif','Course, vélo, natation ou triathlon complet','Mise à jour du plan chaque semaine','Analyse de tes séances clés','Plan de course : stratégie d’allure','25 % de rabais sur les massages'],en:['Everything in Base','Plan built toward your goal race','Running, cycling, swimming or full triathlon','Plan updated every week','Key session analysis','Race plan: pacing strategy','25% off massages']}},
     {n:'Peak',p:175,s:{fr:'La performance absolue',en:'All-out performance'},f:{fr:['Tout le forfait Build','Programme de musculation inclus','Suivi de tes données : sommeil, VFC (HRV) et plus','Ajustements selon ta récupération, au jour le jour','Messages illimités','Rencontre aux deux semaines','Bilan après chaque course'],en:['Everything in Build','Strength program included','Data tracking: sleep, HRV and more','Day-to-day adjustments based on recovery','Unlimited messaging','Meeting every two weeks','Post-race review']}}
   ];
   // true = inclus, false = non inclus, sinon [fr,en]
@@ -279,7 +285,8 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
     [["Stratégie d'allure pour ta course",'Race pacing strategy'],false,true,true],
     [['Suivi du sommeil, de la VFC (HRV) et plus','Sleep, HRV and more tracked'],false,false,true],
     [['Bilan après chaque course','Post-race review'],false,false,true],
-    [['Programme de musculation','Strength program'],plus,plus,true]
+    [['Programme de musculation','Strength program'],plus,plus,true],
+    [['Rabais sur les massages','Massage discount'],false,['25 %','25%'],['25 %','25%']]
   ];
   const opts={
     sport:[['Course à pied','Running'],['Triathlon','Triathlon'],['Les deux','Both']],
