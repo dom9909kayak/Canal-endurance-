@@ -125,6 +125,20 @@ nav .links a:hover{background:#ffffff22}
 
 <style>
 #forfaits{background:var(--soft)}
+.cmp{margin-top:clamp(40px,6vw,64px)}
+.cmp h3{font-size:clamp(24px,3.4vw,34px);font-weight:900}
+.cmp table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;margin-top:20px;background:var(--bg);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:16px;line-height:1.35}
+.cmp th,.cmp td{padding:14px 10px;border-top:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmp tr>:first-child{width:40%;text-align:left;padding-left:20px;font-weight:400}
+.cmp thead th{border-top:0;background:var(--deep);color:#fff;font:800 20px/1.2 Archivo,sans-serif;padding-block:18px}
+.cmp thead th small{display:block;font:600 14px/1.3 Inter,sans-serif;color:#d5e4ff;margin-top:4px}
+.cmp thead th.b{background:var(--red)}
+.cmp td{font-weight:600}
+.cmp td.b{background:light-dark(#e3edff,#10213f)}
+.cmp svg{width:28px;height:28px;display:block;margin:auto}
+.cmp .no{color:var(--mute);font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:600px){.cmp table{font-size:14px}.cmp th,.cmp td{padding:12px 5px}.cmp tr>:first-child{width:37%;padding-left:12px}.cmp thead th{font-size:16px}.cmp thead th small{font-size:13px}.cmp td{font-size:13px;padding-inline:3px}}
 .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin-top:28px;align-items:stretch}
 .tier{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column}
 .tier.top{background:var(--red);color:#fff;border-color:var(--red)}
@@ -150,6 +164,12 @@ nav .links a:hover{background:#ffffff22}
   <p lang="en">Quality coaching at a competitive price. No long-term contract. Prices in Canadian dollars, per month.</p>
   <div class="tiers" id="tiers"></div>
   <p class="incl"><span lang="fr">Tous les programmes sont livrés sur TrainingPeaks.</span><span lang="en">Every program is delivered on TrainingPeaks.</span></p>
+  <div class="cmp" id="comparer">
+    <h3><span lang="fr">Quelle est la différence ?</span><span lang="en">What's the difference?</span></h3>
+    <p lang="fr">Base te donne un plan solide pour un sport. Build te prépare pour une course précise. Peak ajoute un suivi de près de tes données et de ta récupération.</p>
+    <p lang="en">Base gives you a solid plan for one sport. Build prepares you for a specific race. Peak adds close tracking of your data and recovery.</p>
+    <table id="cmp"></table>
+  </div>
   <div class="extras">
     <div class="extra">
       <div><h3><span lang="fr">Ajout : musculation</span><span lang="en">Add-on: strength training</span></h3>
@@ -246,6 +266,22 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
     {n:'Build',p:125,top:true,s:{fr:'Un objectif précis en tête',en:'A specific goal in mind'},f:{fr:['Tout le forfait Base','Plan bâti vers ta course objectif','Course, vélo, natation ou triathlon complet','Mise à jour du plan chaque semaine','Analyse de tes séances clés','Appel de suivi chaque mois','Plan de course : stratégie d’allure'],en:['Everything in Base','Plan built toward your goal race','Running, cycling, swimming or full triathlon','Plan updated every week','Key session analysis','Monthly check-in call','Race plan: pacing strategy']}},
     {n:'Peak',p:175,s:{fr:'La performance absolue',en:'All-out performance'},f:{fr:['Tout le forfait Build','Suivi de tes données : sommeil, VFC (HRV) et plus','Ajustements selon ta récupération, au jour le jour','Messages illimités','Appel de suivi aux deux semaines','Bilan après chaque course'],en:['Everything in Build','Data tracking: sleep, HRV and more','Day-to-day adjustments based on recovery','Unlimited messaging','Check-in call every two weeks','Post-race review']}}
   ];
+  // true = inclus, false = non inclus, sinon [fr,en]
+  const jour=['Au jour le jour','Day to day'],s48=['Réponse en 48 h','Reply in 48 h'],tri=['1 sport ou triathlon','1 sport or triathlon'],plus=['+25 $','+$25'];
+  const cmp=[
+    [['Programme personnalisé dans TrainingPeaks','Personalized program in TrainingPeaks'],true,true,true],
+    [['Sports','Sports'],['1 sport','1 sport'],tri,tri],
+    [['Mise à jour du plan','Plan updates'],['Chaque mois','Monthly'],['Chaque semaine','Weekly'],jour],
+    [['Questions par courriel ou texto','Questions by email or text'],s48,s48,['Illimité','Unlimited']],
+    [['Rencontre chaque mois','Monthly meeting'],true,true,true],
+    [['Plan vers une course ou un objectif','Plan toward a race or goal'],['Au besoin','When needed'],true,true],
+    [['Appel de suivi','Check-in call'],false,['Chaque mois','Monthly'],['Aux 2 semaines','Every 2 weeks']],
+    [['Analyse de tes séances clés','Key session analysis'],false,true,true],
+    [["Stratégie d'allure pour ta course",'Race pacing strategy'],false,true,true],
+    [['Suivi du sommeil, de la VFC (HRV) et plus','Sleep, HRV and more tracked'],false,false,true],
+    [['Bilan après chaque course','Post-race review'],false,false,true],
+    [['Ajout musculation, par mois','Strength add-on, per month'],plus,plus,plus]
+  ];
   const opts={
     sport:[['Course à pied','Running'],['Triathlon','Triathlon'],['Les deux','Both']],
     forfait:[['Je ne sais pas encore','Not sure yet'],...tiers.map(t=>[t.n,t.n])],
@@ -257,6 +293,8 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
     document.getElementById('stats').innerHTML=stats.map(x=>`<div><b>${x[0]}</b><span>${l==='fr'?x[1]:x[2]}</span></div>`).join('');
     const i=l==='fr'?0:1;
     document.getElementById('tiers').innerHTML=tiers.map(t=>`<div class="tier${t.top?' top':''}"><h3>${t.n}</h3><p class="sub">${t.s[l]}</p><div class="price">${l==='fr'?t.p+' $':'$'+t.p}<small> / ${l==='fr'?'mois':'month'}</small></div><ul>${t.f[l].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn" href="#contact" data-t="${t.n}">${l==='fr'?'Choisir':'Choose'}</a></div>`).join('');
+    const cell=v=>v===true?`<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#0b5cd6"/><path d="M8.5 14.5l4 4 7.5-8.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">${i?'Included':'Inclus'}</span>`:v?v[i]:`<span class="no" aria-hidden="true">–</span><span class="sr">${i?'Not included':'Non inclus'}</span>`;
+    document.getElementById('cmp').innerHTML=`<thead><tr><th scope="col">${i?"What's included":'Ce qui est inclus'}</th>${tiers.map(t=>`<th scope="col"${t.top?' class="b"':''}>${t.n}<small>${i?'$'+t.p:t.p+' $'}</small></th>`).join('')}</tr></thead><tbody>${cmp.map(([n,...c])=>`<tr><th scope="row">${n[i]}</th>${c.map((v,k)=>`<td${tiers[k].top?' class="b"':''}>${cell(v)}</td>`).join('')}</tr>`).join('')}</tbody>`;
     for(const k in opts){const s=document.getElementById(k),v=s.selectedIndex;s.innerHTML=opts[k].map(o=>`<option>${o[i]}</option>`).join('');s.selectedIndex=Math.max(0,v)}
     document.getElementById('objectif').placeholder=ph[l];
     document.querySelectorAll('[data-t]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('forfait').selectedIndex=tiers.findIndex(t=>t.n===a.dataset.t)+1}));
