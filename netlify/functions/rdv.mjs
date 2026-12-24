@@ -2,17 +2,18 @@ import { getStore } from '@netlify/blobs';
 import dispo from '../dispo.mjs';
 
 // av / ap = minutes bloquées avant et après (déplacement, installation)
+// rabais : massages 25 % (Build et Peak), tests de lactate 10 % (Peak)
 const SERVICES = {
   'rencontre-video': { fr: 'Rencontre de coaching (vidéo)', en: 'Coaching meeting (video)', durees: { 30: null }, av: 0, ap: 0 },
   'rencontre-tel': { fr: 'Rencontre de coaching (téléphone)', en: 'Coaching meeting (phone)', durees: { 30: null }, av: 0, ap: 0 },
   'rencontre-personne': { fr: 'Rencontre de coaching (en personne)', en: 'Coaching meeting (in person)', durees: { 30: null }, av: 30, ap: 30 },
-  'massage-domicile': { fr: 'Massage à domicile', en: 'Massage at your home', durees: { 60: 70, 90: 105 }, av: 30, ap: 30 },
-  'massage-local': { fr: 'Massage au local (Lachine)', en: 'Massage at my location (Lachine)', durees: { 60: 70, 90: 105 }, av: 0, ap: 30 },
-  'lactate-lachine': { fr: 'Test de lactate (Lachine)', en: 'Lactate test (Lachine)', durees: { 60: 125 }, av: 0, ap: 30 },
-  'lactate-domicile': { fr: 'Test de lactate chez le client', en: 'Lactate test at your place', durees: { 60: 175 }, av: 30, ap: 30 },
+  'massage-domicile': { fr: 'Massage à domicile', en: 'Massage at your home', durees: { 60: 70, 90: 105 }, rabais: 0.25, av: 30, ap: 30 },
+  'massage-local': { fr: 'Massage au local (Lachine)', en: 'Massage at my location (Lachine)', durees: { 60: 70, 90: 105 }, rabais: 0.25, av: 0, ap: 30 },
+  'lactate-lachine': { fr: 'Test de lactate (Lachine)', en: 'Lactate test (Lachine)', durees: { 60: 125 }, rabais: 0.1, av: 0, ap: 30 },
+  'lactate-domicile': { fr: 'Test de lactate chez le client', en: 'Lactate test at your place', durees: { 60: 175 }, rabais: 0.1, av: 30, ap: 30 },
 };
 const chezClient = s => s.endsWith('-domicile'), aLachine = s => s === 'massage-local' || s === 'lactate-lachine';
-const PAS = 30, RABAIS = 0.25, ZONE = 'America/Toronto';
+const PAS = 30, ZONE = 'America/Toronto';
 const min = t => +t.slice(0, 2) * 60 + +t.slice(3);
 const hm = m => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
 const json = (o, status = 200) => Response.json(o, { status, headers: { 'Cache-Control': 'no-store' } });
@@ -69,7 +70,7 @@ export default async (req, context) => {
         return new Response(corps.join('\r\n') + '\r\n', { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': 'attachment; filename="canal-endurance.ics"', 'Cache-Control': 'no-store' } });
       }
       // Lu par le script Google Agenda (mêmes renseignements que le fichier .ics)
-      if (q.has('agenda')) return json({ titre: `${s.fr} – ${r.nom}`, debut, fin: debut + r.m * 6e4, lieu: r.adresse || '', notes: [r.tel, r.courriel, r.prix ? r.prix.toFixed(2) + ' $' + (r.rabais ? ' (rabais Build/Peak : à vérifier)' : '') : '', r.note, `${url.origin}/rendez-vous?d=${r.d}&id=${r.id}&k=${r.k}`].filter(Boolean).join('\n') });
+      if (q.has('agenda')) return json({ titre: `${s.fr} – ${r.nom}`, debut, fin: debut + r.m * 6e4, lieu: r.adresse || '', notes: [r.tel, r.courriel, r.prix ? r.prix.toFixed(2) + ' $' + (r.rabais ? ` (rabais ${r.s.startsWith('lactate') ? 'Peak' : 'Build/Peak'} : à vérifier)` : '') : '', r.note, `${url.origin}/rendez-vous?d=${r.d}&id=${r.id}&k=${r.k}`].filter(Boolean).join('\n') });
       return json({ s: r.s, m: r.m, d: r.d, t: r.t, prix: r.prix, annulable: debut - maintenant >= dispo.annulationHeures * 36e5 });
     }
     const s = SERVICES[q.get('s')], m = +q.get('m');
@@ -122,7 +123,7 @@ export default async (req, context) => {
       if (!modified) { await relacher(); return json({ erreur: 'pris' }, 409); }
       eues.push(`c/${d}/${c}`);
     }
-    const plein = s.durees[m], rabais = !!(plein && b.rabais && b.s.startsWith('massage')), prix = plein ? plein * (rabais ? 1 - RABAIS : 1) : null;
+    const plein = s.durees[m], rabais = !!(plein && b.rabais && s.rabais), prix = plein ? Math.round(plein * (rabais ? 1 - s.rabais : 1) * 100) / 100 : null;
     await store.setJSON(`b/${d}/${id}`, { id, k, s: b.s, m, d, t, nom, courriel, tel, adresse, note, rabais, prix, lang: b.lang === 'en' ? 'en' : 'fr' });
     avertir(context, { d, id, k });
     return json({ ok: true, id, k, prix, service: s.fr });

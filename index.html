@@ -215,7 +215,8 @@ nav .links a:hover{background:#ffffff22}
 .tlp .price{color:#0b5cd6}
 #test-lactate .tlp p{color:#33405a;margin:12px 0 20px;flex:1}
 .tlp .btn{background:#0b5cd6;border-color:#0b5cd6;color:#fff}
-#test-lactate .fin{font-size:15px;color:#c9dbff;margin:22px 0 0;max-width:none}
+#test-lactate .fin{font-size:15px;color:#c9dbff;margin:14px 0 0;max-width:none}
+#test-lactate .peak{font-size:17px;color:#fff;margin-top:24px}
 @media(max-width:820px){.tl{grid-template-columns:1fr}}
 </style>
 <section class="band" id="test-lactate"><div class="wrap">
@@ -252,6 +253,7 @@ nav .links a:hover{background:#ffffff22}
       <p><span lang="fr">Je me déplace avec le matériel, de Lachine à Griffintown. Il te faut un tapis roulant. Rapport inclus.</span><span lang="en">I come to you with the equipment, from Lachine to Griffintown. You need a treadmill. Report included.</span></p>
       <a class="btn" href="/rendez-vous?service=lactate&amp;lieu=domicile"><span lang="fr">Réserver chez moi</span><span lang="en">Book at my place</span></a></div>
   </div>
+  <p class="fin peak"><span lang="fr"><b>10&nbsp;% de rabais avec le forfait Peak</b>&nbsp;: 112,50&nbsp;$ à Lachine, 157,50&nbsp;$ chez toi.</span><span lang="en"><b>10% off with the Peak plan</b>: $112.50 in Lachine, $157.50 at your place.</span></p>
   <p class="fin"><span lang="fr">Ce test sert à l'entraînement, ce n'est pas un examen médical. Tu remplis un questionnaire et un consentement avant le test.</span><span lang="en">This test is for training, it is not a medical exam. You fill in a questionnaire and a consent form before the test.</span></p>
 </div></section>
 
@@ -333,7 +335,7 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
   const tiers=[
     {n:'Base',p:75,s:{fr:"Un bon soutien pour s'entraîner",en:'Solid support for your training'},f:{fr:['Programme mensuel','1 sport au choix : course, vélo ou natation','Mise à jour du plan chaque mois','Questions par courriel ou texto, réponse en 48 h','1 rencontre par mois','Plan vers un objectif, au besoin'],en:['Monthly program','1 sport of your choice: running, cycling or swimming','Plan updated every month','Questions by email or text, reply within 48 h','1 meeting per month','Goal-specific plan, when needed']}},
     {n:'Build',p:125,top:true,s:{fr:'Un objectif précis en tête',en:'A specific goal in mind'},f:{fr:['Tout le forfait Base','Plan bâti vers ta course objectif','Course, vélo, natation ou triathlon complet','Mise à jour du plan chaque semaine','Analyse de tes séances clés','Plan de course : stratégie d’allure','25 % de rabais sur les massages'],en:['Everything in Base','Plan built toward your goal race','Running, cycling, swimming or full triathlon','Plan updated every week','Key session analysis','Race plan: pacing strategy','25% off massages']}},
-    {n:'Peak',p:175,s:{fr:'La performance absolue',en:'All-out performance'},f:{fr:['Tout le forfait Build','Programme de musculation inclus','Suivi de tes données : sommeil, VFC (HRV) et plus','Ajustements selon ta récupération, au jour le jour','Messages illimités','Rencontre aux deux semaines','Bilan après chaque course'],en:['Everything in Build','Strength program included','Data tracking: sleep, HRV and more','Day-to-day adjustments based on recovery','Unlimited messaging','Meeting every two weeks','Post-race review']}}
+    {n:'Peak',p:175,s:{fr:'La performance absolue',en:'All-out performance'},f:{fr:['Tout le forfait Build','Programme de musculation inclus','Suivi de tes données : sommeil, VFC (HRV) et plus','Ajustements selon ta récupération, au jour le jour','Messages illimités','Rencontre aux deux semaines','Bilan après chaque course','10 % de rabais sur les tests de lactate'],en:['Everything in Build','Strength program included','Data tracking: sleep, HRV and more','Day-to-day adjustments based on recovery','Unlimited messaging','Meeting every two weeks','Post-race review','10% off lactate tests']}}
   ];
   // true = inclus, false = non inclus, sinon [fr,en]
   const jour=['Au jour le jour','Day to day'],s48=['Réponse en 48 h','Reply in 48 h'],tri=['1 sport ou triathlon','1 sport or triathlon'],plus=['+25 $ / mois','+$25 / month'];
@@ -349,7 +351,8 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
     [['Suivi du sommeil, de la VFC (HRV) et plus','Sleep, HRV and more tracked'],false,false,true],
     [['Bilan après chaque course','Post-race review'],false,false,true],
     [['Programme de musculation','Strength program'],plus,plus,true],
-    [['Rabais sur les massages','Massage discount'],false,['25 %','25%'],['25 %','25%']]
+    [['Rabais sur les massages','Massage discount'],false,['25 %','25%'],['25 %','25%']],
+    [['Rabais sur les tests de lactate','Lactate test discount'],false,false,['10 %','10%']]
   ];
   const opts={
     sport:[['Course à pied','Running'],['Triathlon','Triathlon'],['Les deux','Both']],
