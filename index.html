@@ -173,8 +173,8 @@ nav .links a:hover{background:#ffffff22}
   <div class="extras">
     <div class="extra">
       <div><h3><span lang="fr">Ajout : musculation</span><span lang="en">Add-on: strength training</span></h3>
-        <p lang="fr">Un programme de musculation adapté à ton sport, à ajouter à n'importe quel forfait.</p>
-        <p lang="en">A strength program built for your sport, added to any plan.</p></div>
+        <p lang="fr">Un programme de musculation adapté à ton sport, à ajouter au forfait Base ou Build. Déjà inclus dans Peak.</p>
+        <p lang="en">A strength program built for your sport, added to Base or Build. Already included in Peak.</p></div>
       <div class="price">+25 $<small lang="fr"> / mois</small><small lang="en"> / month</small></div>
     </div>
     <div class="extra">
@@ -242,7 +242,7 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
     <label><span lang="fr">Sport</span><span lang="en">Sport</span><select id="sport" name="sport"></select></label>
     <label><span lang="fr">Forfait</span><span lang="en">Plan</span><select id="forfait" name="forfait"></select></label>
     <label><span lang="fr">Rencontre</span><span lang="en">Meeting</span><select id="rencontre" name="rencontre"></select></label>
-    <label class="chk"><input id="force" name="force" type="checkbox"><span lang="fr">Ajouter la musculation (+25 $/mois)</span><span lang="en">Add strength training (+$25/month)</span></label>
+    <label class="chk"><input id="force" name="force" type="checkbox"><span lang="fr">Ajouter la musculation (+25 $/mois, inclus avec Peak)</span><span lang="en">Add strength training (+$25/month, included with Peak)</span></label>
     <label class="full"><span lang="fr">Ton objectif</span><span lang="en">Your goal</span><textarea id="objectif" name="objectif" rows="4"></textarea></label>
     <p class="full" style="font-size:14px;margin:0;opacity:.85"><span lang="fr">En envoyant ce formulaire, tu acceptes que j'utilise ces renseignements pour te répondre, selon la </span><span lang="en">By sending this form, you agree that I use this information to reply to you, as described in the </span><a href="confidentialite.html"><span lang="fr">politique de confidentialité</span><span lang="en">privacy policy</span></a>.</p>
     <button class="btn full" type="submit"><span lang="fr">Envoyer</span><span lang="en">Send</span></button>
@@ -264,10 +264,10 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
   const tiers=[
     {n:'Base',p:75,s:{fr:"Un bon soutien pour s'entraîner",en:'Solid support for your training'},f:{fr:['Programme mensuel','1 sport au choix : course, vélo ou natation','Mise à jour du plan chaque mois','Questions par courriel ou texto, réponse en 48 h','1 rencontre par mois','Plan vers un objectif, au besoin'],en:['Monthly program','1 sport of your choice: running, cycling or swimming','Plan updated every month','Questions by email or text, reply within 48 h','1 meeting per month','Goal-specific plan, when needed']}},
     {n:'Build',p:125,top:true,s:{fr:'Un objectif précis en tête',en:'A specific goal in mind'},f:{fr:['Tout le forfait Base','Plan bâti vers ta course objectif','Course, vélo, natation ou triathlon complet','Mise à jour du plan chaque semaine','Analyse de tes séances clés','Plan de course : stratégie d’allure'],en:['Everything in Base','Plan built toward your goal race','Running, cycling, swimming or full triathlon','Plan updated every week','Key session analysis','Race plan: pacing strategy']}},
-    {n:'Peak',p:175,s:{fr:'La performance absolue',en:'All-out performance'},f:{fr:['Tout le forfait Build','Suivi de tes données : sommeil, VFC (HRV) et plus','Ajustements selon ta récupération, au jour le jour','Messages illimités','Rencontre aux deux semaines','Bilan après chaque course'],en:['Everything in Build','Data tracking: sleep, HRV and more','Day-to-day adjustments based on recovery','Unlimited messaging','Meeting every two weeks','Post-race review']}}
+    {n:'Peak',p:175,s:{fr:'La performance absolue',en:'All-out performance'},f:{fr:['Tout le forfait Build','Programme de musculation inclus','Suivi de tes données : sommeil, VFC (HRV) et plus','Ajustements selon ta récupération, au jour le jour','Messages illimités','Rencontre aux deux semaines','Bilan après chaque course'],en:['Everything in Build','Strength program included','Data tracking: sleep, HRV and more','Day-to-day adjustments based on recovery','Unlimited messaging','Meeting every two weeks','Post-race review']}}
   ];
   // true = inclus, false = non inclus, sinon [fr,en]
-  const jour=['Au jour le jour','Day to day'],s48=['Réponse en 48 h','Reply in 48 h'],tri=['1 sport ou triathlon','1 sport or triathlon'],plus=['+25 $','+$25'];
+  const jour=['Au jour le jour','Day to day'],s48=['Réponse en 48 h','Reply in 48 h'],tri=['1 sport ou triathlon','1 sport or triathlon'],plus=['+25 $ / mois','+$25 / month'];
   const cmp=[
     [['Programme personnalisé dans TrainingPeaks','Personalized program in TrainingPeaks'],true,true,true],
     [['Sports','Sports'],['1 sport','1 sport'],tri,tri],
@@ -279,7 +279,7 @@ footer{background:var(--deep);color:#e6efff;font-size:14px;display:flex;gap:16px
     [["Stratégie d'allure pour ta course",'Race pacing strategy'],false,true,true],
     [['Suivi du sommeil, de la VFC (HRV) et plus','Sleep, HRV and more tracked'],false,false,true],
     [['Bilan après chaque course','Post-race review'],false,false,true],
-    [['Ajout musculation, par mois','Strength add-on, per month'],plus,plus,plus]
+    [['Programme de musculation','Strength program'],plus,plus,true]
   ];
   const opts={
     sport:[['Course à pied','Running'],['Triathlon','Triathlon'],['Les deux','Both']],
