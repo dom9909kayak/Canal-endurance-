@@ -8,3 +8,13 @@
 
 [build.processing.html]
   pretty_urls = true
+
+[functions]
+  node_bundler = "esbuild"
+
+# Code source des fonctions : pas servi au public.
+[[redirects]]
+  from = "/netlify/*"
+  to = "/"
+  status = 404
+  force = true
